@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
-import { contacts, education, experience, profile, skills } from '../src/data/portfolio.ts';
+import { contacts, education, experience, languages, profile, skills } from '../src/data/portfolio.ts';
 
 // Check what an independent parser can read from the final bytes, before replacing the PDF.
 export async function checkResume(pdf, projects) {
@@ -22,8 +22,9 @@ export async function checkResume(pdf, projects) {
       ...experience.bullets,
       ...(projects.length ? ['Projects'] : []),
       ...projects.flatMap(p => [p.title, p.technologies.join(', '), ...p.bullets]),
-      'Skills', ...skills.flatMap(s => [s.label, s.items.join(', ')]),
+      'Technical Skills', ...skills.flatMap(s => [s.label, s.items.join(', ')]),
       'Education', education.university, education.faculty, `${education.startLabel} – Present`, education.degree,
+      'Languages', ...languages,
     ];
     let offset = 0;
     for (const field of expected) {

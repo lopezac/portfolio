@@ -68,6 +68,8 @@ export const skills = [
   { label: 'Testing & DevOps', items: ['Vitest', 'Playwright', 'Docker', 'Terraform', 'Git', 'GitHub Actions', 'CI/CD'] },
 ];
 
+export const languages = ['Spanish (Native)', 'English (C1)'];
+
 export const education = {
   university: 'Universidad de Buenos Aires',
   faculty: 'Facultad de Ingeniería',

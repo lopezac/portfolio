@@ -3,7 +3,7 @@ import { rename, rm, writeFile } from 'node:fs/promises';
 import { buffer } from 'node:stream/consumers';
 import { fileURLToPath } from 'node:url';
 import PDFDocument from 'pdfkit';
-import { contacts, education, experience, personalProjects, profile, skills } from '../src/data/portfolio.ts';
+import { contacts, education, experience, languages, personalProjects, profile, skills } from '../src/data/portfolio.ts';
 import { checkResume } from './check-resume.mjs';
 
 const projects = personalProjects
@@ -34,8 +34,8 @@ const right = doc.page.width - margin;
 const width = right - margin;
 const bottom = doc.page.height - margin;
 const bodySize = 11;
-const lineGap = projects.length ? 1.4 : 2.3;
-const sectionGap = projects.length ? 12 : 20;
+const lineGap = projects.length ? 1.2 : 2.3;
+const sectionGap = projects.length ? 10 : 20;
 let y = margin;
 let characterSpacing;
 
@@ -104,7 +104,7 @@ function paragraph(text, indent = 0) {
 
 function bullets(items) {
   for (const text of items) {
-    y += projects.length ? 5 : 9;
+    y += projects.length ? 4 : 9;
     type();
     line('•', margin + 1);
     paragraph(text, 13);
@@ -135,19 +135,24 @@ if (projects.length) {
   }
 }
 
-section('Skills');
+section('Technical Skills');
 for (const { label, items } of skills) {
   type(bodySize, 700);
   line(label, margin);
   const x = margin + measure(label) + 9;
   type();
   line(items.join(', '), x);
-  y += projects.length ? 17 : 19;
+  y += projects.length ? 16 : 19;
 }
 
 section('Education');
 entry(`${education.university}, ${education.faculty}`, education.startLabel);
 line(education.degree, margin);
+y += doc.currentLineHeight();
+
+section('Languages');
+type();
+line(languages.join(' · '), margin);
 if (y + doc.currentLineHeight() > bottom) {
   throw new Error('Resume exceeds the bottom margin. Shorten the copy before rebuilding.');
 }
