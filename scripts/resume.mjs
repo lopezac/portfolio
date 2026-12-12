@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { rename, rm, writeFile } from 'node:fs/promises';
 import { buffer } from 'node:stream/consumers';
 import { fileURLToPath } from 'node:url';
 import PDFDocument from 'pdfkit';
 import { contacts, education, experience, personalProjects, profile, skills } from '../src/data/portfolio.ts';
+import { checkResume } from './check-resume.mjs';
 
 const projects = personalProjects
   .toSorted((a, b) => (b.resumePriority ?? 0) - (a.resumePriority ?? 0))
@@ -35,7 +35,7 @@ const width = right - margin;
 const bottom = doc.page.height - margin;
 const bodySize = 11;
 const lineGap = projects.length ? 1.4 : 2.3;
-const sectionGap = projects.length ? 14 : 21;
+const sectionGap = projects.length ? 12 : 20;
 let y = margin;
 let characterSpacing;
 
@@ -60,45 +60,19 @@ function line(text, x, limit = right) {
   doc.text(text, x, y, { lineBreak: false, characterSpacing });
 }
 
-function centered(text) {
-  line(text, (doc.page.width - measure(text)) / 2);
-}
-
-function contactIcon(key, x) {
-  doc.save().translate(x, y + 0.8).scale(0.5);
-  if (key === 'portfolio') {
-    doc.lineWidth(2).strokeColor(ink);
-    doc.circle(12, 12, 10.8).stroke();
-    doc.ellipse(12, 12, 4.7, 10.8).stroke();
-    doc.moveTo(1.2, 12).lineTo(22.8, 12).stroke();
-  } else {
-    // The site's contact icons are single filled paths on a 24 × 24 canvas.
-    const svg = readFileSync(new URL(`../src/assets/${key}.svg`, import.meta.url), 'utf8');
-    const path = svg.match(/<path d="([^"]+)"/)?.[1];
-    if (!path) throw new Error(`Missing contact icon path for ${key}`);
-    doc.path(path).fill(ink);
-  }
-  doc.restore();
-}
-
 function header() {
   type(28, 700);
-  centered(profile.name);
+  line(profile.name, margin);
   y += 35;
   type(15, 700, accent);
-  centered(profile.role);
+  line(profile.role, margin);
   y += 26;
-  type(10.5);
-  const links = Object.entries(contacts);
-  const gap = 18;
-  const widths = links.map(([, contact]) => 17 + measure(contact.text));
-  const total = widths.reduce((sum, value) => sum + value) + gap * (links.length - 1);
-  let x = (doc.page.width - total) / 2;
-  for (const [index, [key, contact]] of links.entries()) {
-    contactIcon(key, x);
-    line(contact.text, x + 17);
-    doc.link(x, y - 2, widths[index], 18, contact.href);
-    x += widths[index] + gap;
+  type(10);
+  let x = margin;
+  for (const { text, href } of Object.values(contacts)) {
+    line(text, x);
+    doc.link(x, y - 1, measure(text), 14, href);
+    x += measure(text) + 14;
   }
   y += 15;
 }
@@ -113,11 +87,10 @@ function section(title) {
 }
 
 function entry(title, startLabel) {
-  const period = `${startLabel} – Present`;
-  type();
-  const dateX = right - measure(period);
+  const period = `· ${startLabel} – Present`;
   type(12, 700);
-  line(title, margin, dateX - 10);
+  line(title, margin);
+  const dateX = margin + measure(title) + 7;
   type();
   line(period, dateX);
   y += 19;
@@ -129,38 +102,47 @@ function paragraph(text, indent = 0) {
   y = doc.y;
 }
 
+function bullets(items) {
+  for (const text of items) {
+    y += projects.length ? 5 : 9;
+    type();
+    line('•', margin + 1);
+    paragraph(text, 13);
+  }
+}
+
 header();
 section('Professional Summary');
 paragraph(profile.resumeSummary);
 
 section('Experience');
-entry(experience.company, experience.startLabel);
-for (const bullet of experience.cases.flatMap(item => item.bullets)) {
-  y += projects.length ? 5 : 9;
-  line('•', margin + 1);
-  paragraph(bullet, 13);
+entry(`${experience.title} | ${experience.company}`, experience.startLabel);
+bullets(experience.bullets);
+
+if (projects.length) {
+  section('Projects');
+  for (const project of projects) {
+    type(12, 700);
+    line(project.title, margin);
+    const titleWidth = measure(project.title);
+    const url = project.demo ?? project.repository;
+    if (url) doc.link(margin, y, titleWidth, 15, url);
+    type();
+    line(`· ${project.technologies.join(', ')}`, margin + titleWidth + 6);
+    y += 16;
+    bullets(project.bullets);
+    y += 4;
+  }
 }
 
 section('Skills');
 for (const { label, items } of skills) {
   type(bodySize, 700);
   line(label, margin);
+  const x = margin + measure(label) + 9;
   type();
-  line(items.join(', '), margin + 108);
+  line(items.join(', '), x);
   y += projects.length ? 17 : 19;
-}
-
-if (projects.length) {
-  section('Projects');
-  for (const project of projects) {
-    type(bodySize, 700);
-    line(project.title, margin);
-    const titleWidth = measure(project.title);
-    doc.link(margin, y, titleWidth, 15, project.demo ?? project.repository);
-    type();
-    line(`${project.resumeSummary} · ${project.technologies.join(', ')}`, margin + titleWidth + 8);
-    y += 18;
-  }
 }
 
 section('Education');
@@ -172,6 +154,7 @@ if (y + doc.currentLineHeight() > bottom) {
 
 doc.end();
 const pdf = await buffer(doc);
+await checkResume(pdf, projects);
 const output = new URL('../public/resume.pdf', import.meta.url);
 const temporary = new URL(`resume-${randomUUID()}.tmp`, output);
 try {

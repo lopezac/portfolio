@@ -21,9 +21,13 @@ npm run preview
 
 ## Editing content
 
-Edit `src/data/portfolio.ts` to update the website and PDF together. Use `description` for the web version of each work example and `bullets` for the resume. Run `npm run resume` to refresh `public/resume.pdf` during development. The production build also regenerates it.
+Edit `src/data/portfolio.ts`. The web page uses `experience.cases` and `skillsInPractice` for short examples. The PDF uses `experience.bullets` and `skills`. Keep the examples free of customer data, internal screenshots and proprietary code.
 
-Adding the first entry to `personalProjects` enables Projects and its navigation link. Each project needs a `title`, `description`, `technologies`, `repository` URL and a short `resumeSummary`. Add a `demo` URL when available. The PDF shows up to three projects in descending `resumePriority` order (default 0), using list order for ties. Keep the title, summary and technologies short enough to fit one line. Generation fails if a line or the page overflows.
+Add projects to `personalProjects` with a title, description, technologies and resume bullets. The website displays all projects and only shows links when you provide a `repository` or `demo` URL. The PDF lists up to three projects by descending `resumePriority` (default 0), in list order for ties. Run `npm run build` to regenerate the site and PDF together.
+
+## Resume checks
+
+Run `npm run resume` to regenerate the public PDF. Each generation uses PDF.js to extract the finished PDF locally before saving it. It checks the page count, text order, roles, dates, skills, project details, visible profile URLs, link targets, text bounds and spacing. A failed check stops the build. The checks measure readability for automated parsing. They cannot predict how a particular ATS will rank an application or verify that external URLs are online.
 
 ## Deployment
 

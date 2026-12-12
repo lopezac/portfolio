@@ -16,7 +16,7 @@
   box-sizing: border-box;
 }
 
-body, h1, h2, h3, h4, p, ul, dl, dd {
+body, h1, h2, h3, p, ul, dl, dd {
   margin: 0;
 }
 
@@ -132,7 +132,7 @@ nav a, .profile-links a, .site-footer a {
   height: auto;
 }
 
-h1, h2, h3, h4, .role {
+h1, h2, h3, .role {
   line-height: 1.15;
   letter-spacing: -0.025em;
   font-weight: 700;
@@ -158,7 +158,7 @@ h1 {
   text-wrap: pretty;
 }
 
-.intro, .case p, dd, .project p, .period, .faculty {
+.intro, .case h3 + p, dd, .project p, .period, .faculty {
   color: var(--muted);
 }
 
@@ -172,12 +172,15 @@ h1 {
   font-weight: 625;
 }
 
-.profile-section {
+.profile-section, .work, .projects {
   border-top: 1px solid var(--line);
+  padding-block: clamp(2.75rem, 4.5vw, 4rem);
+}
+
+.profile-section {
   display: grid;
   grid-template-columns: 25% minmax(0, 1fr);
   gap: 2rem;
-  padding-block: clamp(2.75rem, 4.5vw, 4rem);
 }
 
 h2 {
@@ -201,58 +204,144 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-.entry-title {
-  font-size: 1.12rem;
-  margin-top: 0.25rem;
-  font-weight: 535;
+.work-meta, .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.3em;
+}
+
+.work-meta .period {
+  margin-left: 0.85rem;
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2.4rem;
 }
 
 .case {
-  margin-top: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-inline: 1.75rem;
 }
 
-h4 {
-  font-size: 1.19rem;
-  letter-spacing: -0.015em;
-  font-weight: 660;
+.case:first-child {
+  padding-left: 0;
 }
 
-.case p, .project p, dd {
+.case:last-child {
+  padding-right: 0;
+}
+
+.case + .case {
+  border-left: 1px solid var(--line);
+}
+
+.topic {
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.7rem;
+}
+
+.case h3 {
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  text-wrap: balance;
+}
+
+.case h3 + p, .project p, dd {
   font-size: 1.055rem;
   text-wrap: pretty;
 }
 
-.case p, .project p {
-  max-width: 71ch;
-  margin-top: 0.5rem;
+.case h3 + p, .project p {
+  max-width: 67ch;
+  margin-top: 0.85rem;
+}
+
+.tools {
+  gap: 0.25rem 0.55rem;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 615;
+}
+
+.tools li:not(:last-child)::after {
+  content: '·';
+  color: var(--accent);
+  margin-left: 0.55rem;
+}
+
+.project {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.project h3 {
+  font-size: 2.1rem;
+}
+
+.project a {
+  display: inline-block;
+  margin: 1rem 1.5rem 0 0;
+}
+
+.loan-art {
+  flex: 1 0 37%;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: radial-gradient(#bcd3ff 0.9px, transparent 1px) 0 0 / 15px 15px #eff5ff;
+  border-radius: 1rem;
+}
+
+.loan-slip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  width: min(100%, 16rem);
+  padding: 0.9rem 1.2rem;
+  border: 1px solid #adcbff;
+  border-radius: 0.6rem;
+  background: white;
+  box-shadow: 0 6px 0 -1px #c5d9ff, 0 14px 22px -10px #2447ab3b;
+  transform: rotate(-4deg);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.loan-slip svg {
+  width: 100%;
+  grid-column: 1 / -1;
+  border-bottom: 1px dashed #a5c2fa;
+  margin-bottom: 0.75rem;
+}
+
+.loan-slip strong {
+  color: var(--ink);
+  font-size: 1rem;
 }
 
 .skill {
   display: grid;
-  grid-template-columns: 10rem 1fr;
+  grid-template-columns: 8rem 1fr;
   gap: 1rem;
   align-items: baseline;
 }
 
 .skill + .skill {
-  margin-top: 0.9rem;
+  margin-top: 1.25rem;
 }
 
 dt {
   font-weight: 655;
-}
-
-.project + .project {
-  margin-top: 2.25rem;
-}
-
-.project .tools {
-  font-size: 0.96rem;
-  margin-block: 0.65rem;
-}
-
-.project a {
-  margin-right: 1.5rem;
 }
 
 .site-footer {
@@ -273,6 +362,32 @@ dt {
   margin-block: 0.625rem 1.75rem;
 }
 
+@media (max-width: 62rem) {
+  .cases {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .case {
+    padding: 0;
+  }
+
+  .case + .case {
+    padding-top: 1.75rem;
+    border: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .tools {
+    margin-top: 0.75rem;
+  }
+
+  .loan-art {
+    padding: 1.5rem;
+  }
+}
+
 @media (max-width: 58rem) {
   .site-header, nav {
     gap: 1.25rem;
@@ -287,11 +402,22 @@ dt {
   }
 
   .skill {
-    grid-template-columns: 8.5rem 1fr;
+    grid-template-columns: 7.25rem 1fr;
   }
 }
 
 @media (max-width: 48rem) {
+  .project {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .work-meta .period {
+    width: 100%;
+    margin-left: 0;
+  }
+
   .site-header {
     flex-wrap: wrap;
     gap: 0.7rem;
