@@ -1,137 +1,64 @@
 ---
-import Email from '../assets/email.svg';
-import GitHub from '../assets/github.svg';
-import LinkedIn from '../assets/linkedin.svg';
-import Loan from '../assets/loan.svg';
-import Stack from '../assets/stack.svg';
-import { contacts, education, experience, personalProjects, profile, skillsInPractice } from '../data/portfolio';
+import { contacts, education, experience, personalProjects, profile } from '../data/portfolio';
 import SiteLayout from '../layouts/SiteLayout.astro';
-
-const socialLinks = [
-  { ...contacts.github, Icon: GitHub },
-  { ...contacts.linkedin, Icon: LinkedIn },
-];
-const links = [...socialLinks, { ...contacts.email, Icon: Email }];
-const [domain, suffix] = profile.domain.split('.');
-const hasProjects = personalProjects.length > 0;
 ---
 
 <SiteLayout title={`${profile.name} | ${profile.role}`} description={profile.summary}>
-  <a class="skip-link" href="#content">Skip to content</a>
+  <main class="shell">
+    <header id="about">
+      <h1>{profile.name}</h1>
+      <p>{profile.summary}</p>
+      <nav aria-label="Contact and resume">
+        <a href={contacts.email.href}>{contacts.email.label}</a>
+        <a href={contacts.github.href}>{contacts.github.label}</a>
+        <a href={contacts.linkedin.href}>{contacts.linkedin.label}</a>
+        <a href="/resume.pdf">Resume (PDF)</a>
+      </nav>
+    </header>
 
-  <header class="site-header shell">
-    <a class="wordmark" href="/" aria-label={profile.domain}>
-      <img src="/favicon.svg" width="32" height="32" alt="" />
-      {domain}<span>.{suffix}</span>
-    </a>
-    <nav aria-label="Main navigation">
-      {hasProjects && <a href="#projects">Projects</a>}
-      <a href="#experience">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-    </nav>
-    <a class="button" href="/resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF), opens in a new tab">
-      Resume
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 18 18 6M6 6h12v12" />
-      </svg>
-    </a>
-  </header>
-
-  <main class="shell" id="content" tabindex="-1">
-    <section class="hero" id="about" aria-labelledby="name">
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
       <div>
-        <h1 id="name">{profile.name}<span aria-hidden="true">.</span></h1>
-        <p class="role">{profile.role}</p>
-        <p class="intro">{profile.summary}</p>
-        <ul class="profile-links" aria-label="Contact and social profiles">
-          {links.map(({ Icon, href, label }) => (
-            <li><a href={href}><Icon width={20} height={20} aria-hidden="true" />{label}</a></li>
-          ))}
+        <div class="heading">
+          <h3>{experience.company}</h3>
+          <p class="period"><time datetime={experience.startDate}>{experience.startLabel}</time> – Present</p>
+        </div>
+        <p class="subtitle">{experience.title}</p>
+        <p>{experience.overview}</p>
+        <ul>
+          {experience.highlights.map(highlight => <li>{highlight}</li>)}
         </ul>
       </div>
-      <Stack class="stack" aria-hidden="true" />
     </section>
 
-    {hasProjects && (
-      <section class="projects" id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Personal projects</h2>
-        {personalProjects.map(({ title, description, technologies, repository, demo }) => (
-          <article class="project">
-            <div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <ul class="tools" aria-label="Technologies">
-                {technologies.map(tool => <li>{tool}</li>)}
-              </ul>
-              {repository && <a href={repository} aria-label={`${title} source code`}>Source code ↗</a>}
-              {demo && <a href={demo} aria-label={`${title} live demo`}>Live demo ↗</a>}
-            </div>
-            {title === 'LendLoop' && (
-              <div class="loan-art" aria-hidden="true">
-                <div class="loan-slip">
-                  <span>LendLoop</span><span>Loan 024</span>
-                  <Loan />
-                  <strong>Camping tent</strong><span>Due Sunday</span>
-                </div>
+    {personalProjects.length > 0 && (
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <div>
+          {personalProjects.map(({ title, description, technologies, repository, demo }) => (
+            <article>
+              <div class="heading">
+                <h3>{title}</h3>
+                {repository && <a href={repository} aria-label={`${title} source code`}>Source code <span aria-hidden="true">↗</span></a>}
+                {demo && <a href={demo} aria-label={`${title} live demo`}>Live demo <span aria-hidden="true">↗</span></a>}
               </div>
-            )}
-          </article>
-        ))}
+              <p>{description}</p>
+              <p class="technologies">{technologies.join(', ')}</p>
+            </article>
+          ))}
+        </div>
       </section>
     )}
 
-    <section class="work" id="experience" aria-labelledby="experience-title">
-      <div class="entry-heading">
-        <h2 id="experience-title">Selected work</h2>
-        <p class="work-meta">
-          {experience.title} at <strong>{experience.company}</strong>
-          <span class="period"><time datetime={experience.startDate}>{experience.startLabel}</time> – Present</span>
-        </p>
-      </div>
-      <div class="cases">
-        {experience.cases.map(({ topic, title, description, tools }) => (
-          <article class="case">
-            <div>
-              <p class="topic">{topic}</p>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </div>
-            <ul class="tools" aria-label="Technologies">
-              {tools.map(tool => <li>{tool}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="profile-section" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">Skills in practice</h2>
-      <dl>
-        {skillsInPractice.map(({ label, example }) => (
-          <div class="skill">
-            <dt>{label}</dt>
-            <dd>{example}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <section class="profile-section" id="education" aria-labelledby="education-title">
+    <section id="education" aria-labelledby="education-title">
       <h2 id="education-title">Education</h2>
       <div>
-        <div class="entry-heading">
+        <div class="heading">
           <h3 lang="es">{education.university}</h3>
           <p class="period"><time datetime={education.startDate}>{education.startLabel}</time> – Present</p>
         </div>
-        <p>{education.degree}</p>
-        <p class="faculty" lang="es">{education.faculty}</p>
+        <p>{education.degree} <span lang="es">{education.faculty}</span></p>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer shell">
-    <a href={contacts.email.href}>{contacts.email.text}</a>
-    {socialLinks.map(({ href, label }) => <a href={href}>{label} ↗</a>)}
-  </footer>
 </SiteLayout>

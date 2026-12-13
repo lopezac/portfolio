@@ -10,8 +10,10 @@ const projects = personalProjects
   .toSorted((a, b) => (b.resumePriority ?? 0) - (a.resumePriority ?? 0))
   .slice(0, 3);
 
-const ink = '#111827';
-const accent = '#2563eb';
+const ink = '#27221e';
+const accent = '#823825';
+const muted = '#68625d';
+const rule = '#d9d5ce';
 const margin = 42;
 const doc = new PDFDocument({
   size: 'A4',
@@ -64,10 +66,10 @@ function header() {
   type(28, 700);
   line(profile.name, margin);
   y += 35;
-  type(15, 700, accent);
+  type(14, 400, muted);
   line(profile.role, margin);
   y += 26;
-  type(10);
+  type(10, 400, accent);
   let x = margin;
   for (const { text, href } of Object.values(contacts)) {
     line(text, x);
@@ -82,7 +84,7 @@ function section(title) {
   type(14, 700, accent);
   line(title, margin);
   doc.moveTo(margin + measure(title) + 10, y + 10)
-    .lineTo(right, y + 10).strokeOpacity(0.45).lineWidth(0.65).stroke(accent);
+    .lineTo(right, y + 10).lineWidth(0.65).stroke(rule);
   y += 23;
 }
 
@@ -91,7 +93,7 @@ function entry(title, startLabel) {
   type(12, 700);
   line(title, margin);
   const dateX = margin + measure(title) + 7;
-  type();
+  type(bodySize, 400, muted);
   line(period, dateX);
   y += 19;
 }
@@ -105,7 +107,7 @@ function paragraph(text, indent = 0) {
 function bullets(items) {
   for (const text of items) {
     y += projects.length ? 4 : 9;
-    type();
+    type(bodySize, 400, accent);
     line('•', margin + 1);
     paragraph(text, 13);
   }

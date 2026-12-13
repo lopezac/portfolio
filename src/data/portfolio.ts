@@ -1,8 +1,8 @@
 export const profile = {
   name: 'Axel Carlos Lopez',
   role: 'Full Stack Developer',
-  summary: 'I build web apps with TypeScript, Node.js and AWS. At SOS Contador, I connect AI assistants to accounting software and automate the work behind payroll and support.',
-  resumeSummary: 'Full stack developer with 2+ years of experience building web applications and APIs with TypeScript, Node.js and Svelte. I specialize in AI integrations and workflow automation on AWS.',
+  summary: 'I’m a full-stack developer based in Buenos Aires, Argentina. I work at SOS Contador and study Computer Engineering at the Universidad de Buenos Aires.',
+  resumeSummary: 'Full-stack developer with 2+ years building accounting software in TypeScript and Node.js on AWS. I build AI tools for accountants and automate support and payroll workflows.',
   email: 'lopezaxelcarlos@gmail.com',
   linkedIn: 'axelcarloslopez',
   github: 'lopezac',
@@ -22,48 +22,31 @@ export const experience = {
   startDate: '2024-11',
   startLabel: 'Nov 2024',
   bullets: [
-    'Built a SvelteKit developer portal with interactive OpenAPI documentation for 5 APIs and a Model Context Protocol (MCP) server with 40+ read-only accounting tools.',
-    'Implemented single sign-on (SSO) and OAuth 2.1 with PKCE so Claude and ChatGPT can only access authorized data for the company a user selects.',
-    'Automated Jira and Freshdesk ticket analysis with Claude Code, Python and Bash, generating investigation reports for human review.',
-    'Built a mobile document signing workflow with Svelte, Node.js, Express and PostgreSQL that generates signed PDFs and updates the payroll system.',
-    'Migrated the PDF engine to TypeScript and automated document processing and delivery with AWS Lambda, SQS and Step Functions.',
-    'Rebuilt accounting APIs with TypeScript and Hono, added functional tests against SQL Server and automated AWS deployments with GitHub Actions, Docker and Terraform.',
+    'Built a Model Context Protocol (MCP) server with 40+ read-only tools for Claude and ChatGPT.',
+    'Implemented single sign-on (SSO) and OAuth 2.1 with PKCE so AI tools respect each accountant’s permissions for the selected company.',
+    'Automated Jira and Freshdesk ticket analysis with Claude Code, Python and Bash.',
+    'Migrated the invoice printing engine to TypeScript and integrated it with the legacy accounting system in production.',
+    'Rewrote accounting APIs with Hono and set up GitHub Actions to run functional tests against SQL Server before deploying to AWS.',
+    'Built a mobile payslip signing flow with Svelte and Node.js. Automated PDF delivery with AWS Lambda, SQS and Step Functions.',
   ],
-  // Short, public examples. Keep customer data, internal screenshots and code out of the site.
-  cases: [
-    {
-      topic: 'AI integrations',
-      title: 'Which company does “our sales” mean?',
-      description: 'An accountant can manage several companies. I built an MCP server that lets them pick one before asking Claude or ChatGPT about sales. The assistant can only read data they have permission to see.',
-      tools: ['TypeScript', 'MCP', 'OAuth 2.1'],
-    },
-    {
-      topic: 'Document signing',
-      title: 'One signature is enough',
-      description: 'An employee signs a payslip on their phone. What if the payroll system misses the update? I kept access to the signed PDF independent of that notification, so the employee can still download their copy.',
-      tools: ['Svelte', 'Node.js', 'PostgreSQL'],
-    },
-    {
-      topic: 'Workflow automation',
-      title: 'A head start on support tickets',
-      description: 'I built a scheduled workflow that reads my support tickets and asks Claude Code to trace each issue through the codebase. It gives me a report to review and leaves the code untouched.',
-      tools: ['Claude Code', 'Python', 'Bash'],
-    },
+  overview: 'I build software that accountants in Argentina use to manage their clients’ books.',
+  highlights: [
+    'Built an MCP server with 40+ read-only tools so accountants can ask Claude or ChatGPT about sales and balances.',
+    'Implemented single sign-on (SSO) and OAuth so each query respects the accountant’s permissions for the company they select.',
+    'Refactored the invoice printing engine as I moved it to TypeScript, then integrated it with the legacy accounting system running in production.',
+    'Rewrote accounting APIs with Hono and TypeScript. GitHub Actions runs functional tests against SQL Server before each deployment to AWS.',
+    'Built a SvelteKit portal where developers can try requests against five APIs directly in the browser.',
+    'Automated the first step of support investigations. Claude Code traces Jira and Freshdesk tickets through the codebase and drafts a report for me to review.',
+    'Built a mobile signing flow with Svelte and Node.js so employees can download signed payslips even if the payroll notification fails.',
   ],
 };
 
-export const skillsInPractice = [
-  { label: 'Web apps', example: 'I use Svelte for mobile signing flows and SvelteKit for developer tools, including a portal with interactive OpenAPI docs for five APIs.' },
-  { label: 'Backend', example: 'I migrated accounting APIs to TypeScript and Hono, wrote functional tests against SQL Server and added permission checks in NestJS.' },
-  { label: 'Cloud delivery', example: 'I set up GitHub Actions to run tests before deploying to AWS. I use ECS Fargate for web services and Lambda, SQS and Step Functions to process documents.' },
-];
-
 export const skills = [
   { label: 'Programming', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },
-  { label: 'Frontend', items: ['Svelte', 'SvelteKit', 'HTML', 'CSS', 'Tailwind CSS'] },
+  { label: 'Frontend', items: ['React', 'Next.js', 'Svelte', 'SvelteKit', 'HTML', 'CSS', 'Tailwind CSS'] },
   { label: 'Backend', items: ['Node.js', 'NestJS', 'Express', 'Hono', 'REST APIs', 'OpenAPI'] },
-  { label: 'AI & Automation', items: ['MCP', 'AI agents', 'Claude Code', 'Workflow automation'] },
-  { label: 'Databases', items: ['PostgreSQL', 'SQL Server', 'DynamoDB'] },
+  { label: 'AI & Automation', items: ['MCP', 'AI agents', 'Claude Code', 'n8n', 'Workflow automation'] },
+  { label: 'Databases', items: ['PostgreSQL', 'SQL Server', 'DynamoDB', 'Convex'] },
   { label: 'AWS', items: ['Lambda', 'EC2', 'ECS', 'Fargate', 'RDS', 'S3', 'SQS', 'API Gateway', 'CloudWatch'] },
   { label: 'Testing & DevOps', items: ['Vitest', 'Playwright', 'Docker', 'Terraform', 'Git', 'GitHub Actions', 'CI/CD'] },
 ];
@@ -91,11 +74,12 @@ type PersonalProject = {
 export const personalProjects: PersonalProject[] = [
   {
     title: 'LendLoop',
-    description: 'A neighborhood tool library. Borrowers request a date range and owners decide who can borrow their tools. I used Convex to enforce those permissions and n8n to send reminders without notifying someone twice if a job retries.',
+    repository: `${contacts.github.href}/lendloop`,
+    description: 'An app for lending tools to neighbors. Owners approve requests for specific dates, and n8n reminds borrowers when a tool is overdue.',
     technologies: ['React', 'Next.js', 'TypeScript', 'Convex', 'Clerk', 'n8n'],
     bullets: [
-      'Built a full-stack lending platform with role-based access control and secure authentication.',
-      'Automated loan notifications and overdue reminders with n8n, signed webhooks and idempotent retries.',
+      'Built a Next.js tool-lending app with Clerk sign-in and role-based access control in Convex.',
+      'Used signed webhooks and idempotent n8n workflows to prevent duplicate loan reminders.',
     ],
   },
 ];
