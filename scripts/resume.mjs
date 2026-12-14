@@ -10,12 +10,12 @@ const projects = personalProjects
   .toSorted((a, b) => (b.resumePriority ?? 0) - (a.resumePriority ?? 0))
   .slice(0, 3);
 
-const sectionColor = '#294e74';
-const ink = '#182333';
-const body = '#384553';
-const muted = '#616e7e';
-const link = '#32669a';
-const rule = '#dae4ee';
+const sectionColor = '#283764';
+const ink = '#191c26';
+const body = '#393e47';
+const muted = '#636b78';
+const link = '#2454be';
+const rule = '#d8deeb';
 const margin = 42;
 const doc = new PDFDocument({
   size: 'A4',

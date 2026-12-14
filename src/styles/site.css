@@ -1,9 +1,9 @@
 :root {
-  --ink: #182333;
-  --muted: #616e7e;
-  --link: #32669a;
-  background: #f8fafd;
-  color: #384553;
+  --ink: #191c26;
+  --muted: #636b78;
+  --link: #2454be;
+  background: #fbfbfc;
+  color: #393e47;
   font-family: 'Instrument Sans Variable', system-ui, sans-serif;
   font-synthesis: none;
   line-height: 1.55;
@@ -84,11 +84,11 @@ nav a {
 
 section {
   padding-block: clamp(1.75rem, 4vw, 2rem);
-  border-top: 1px solid #dae4ee;
+  border-top: 1px solid #d8deeb;
 }
 
 h2 {
-  color: #294e74;
+  color: #283764;
   margin-bottom: 1rem;
   font-size: clamp(1.375rem, 3vw, 1.5rem);
   font-weight: 600;
