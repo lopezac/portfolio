@@ -21,6 +21,8 @@ export const contacts = {
 
 export const experience = {
   company: 'SOS Contador',
+  website: 'https://sos-contador.com',
+  technologies: ['AWS', 'TypeScript', 'Node.js', 'Svelte', 'PostgreSQL', 'SQL Server'],
   title: 'Full Stack Developer',
   startDate: '2024-11',
   startLabel: 'Nov 2024',
@@ -63,6 +65,7 @@ export const languages = ['Spanish (Native)', 'English (C1)'];
 export const education = {
   university: 'Universidad de Buenos Aires',
   faculty: 'Facultad de Ingeniería',
+  website: 'https://fi.uba.ar/grado/carreras/ingenieria-en-informatica',
   degree: 'Computer Engineering',
   startDate: '2023',
   startLabel: '2023',
@@ -85,7 +88,7 @@ export const personalProjects: PersonalProject[] = [
     description: 'An app for lending tools to neighbors. Owners approve requests for specific dates, and n8n reminds borrowers when a tool is overdue.',
     technologies: ['React', 'Next.js', 'TypeScript', 'Convex', 'Clerk', 'n8n'],
     bullets: [
-      'Built a Next.js tool-lending app with Clerk sign-in and role-based access control in Convex.',
+      'Built a tool-lending app with TypeScript, React and Next.js. Handled sign-in with Clerk and enforced role-based access in Convex.',
       'Used signed webhooks and idempotent n8n workflows to prevent duplicate loan reminders.',
     ],
   },

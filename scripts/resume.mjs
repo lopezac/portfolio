@@ -38,6 +38,7 @@ const right = doc.page.width - margin;
 const width = right - margin;
 const bottom = doc.page.height - margin;
 const bodySize = 11;
+const detailSize = 10;
 const lineGap = projects.length ? 1.2 : 2.3;
 const sectionGap = projects.length ? 10 : 20;
 let y = margin;
@@ -64,6 +65,16 @@ function line(text, x, limit = right) {
   doc.text(text, x, y, { lineBreak: false, characterSpacing });
 }
 
+function contactLink(text, x, href) {
+  type(detailSize, 400, link);
+  line(text, x);
+  const end = x + measure(text);
+  const lineY = y + 11.6;
+  doc.save().strokeOpacity(0.45).moveTo(x, lineY).lineTo(end, lineY).lineWidth(0.5).stroke(link).restore();
+  doc.link(x, y - 1, end - x, 14, href);
+  return end;
+}
+
 function header() {
   type(28, 700, ink);
   line(profile.name, margin);
@@ -71,12 +82,9 @@ function header() {
   type(14, 400, muted);
   line(profile.role, margin);
   y += 26;
-  type(10, 400, link);
   let x = margin;
   for (const { text, href } of Object.values(contacts)) {
-    line(text, x);
-    doc.link(x, y - 1, measure(text), 14, href);
-    x += measure(text) + 14;
+    x = contactLink(text, x, href) + 14;
   }
   y += 15;
 }
@@ -90,14 +98,16 @@ function section(title) {
   y += 23;
 }
 
-function entry(title, startLabel) {
-  const period = `· ${startLabel} – Present`;
+function entryTitle(title, href) {
   type(12, 700, ink);
   line(title, margin);
-  const dateX = margin + measure(title) + 7;
-  type(bodySize, 400, muted);
-  line(period, dateX);
-  y += 19;
+  if (href) doc.link(margin, y, measure(title), 15, href);
+}
+
+function period(startLabel) {
+  const text = `${startLabel} – Present`;
+  type(detailSize, 400, muted);
+  line(text, right - measure(text));
 }
 
 function paragraph(text, indent = 0) {
@@ -120,19 +130,19 @@ section('Professional Summary');
 paragraph(profile.resumeSummary);
 
 section('Experience');
-entry(`${experience.title} | ${experience.company}`, experience.startLabel);
+entryTitle(experience.company, experience.website);
+const roleX = margin + measure(experience.company) + 8;
+y += 12 - detailSize;
+type(detailSize, 400, muted);
+line(experience.title, roleX);
+period(experience.startLabel);
+y += 17;
 bullets(experience.bullets);
 
 if (projects.length) {
   section('Projects');
   for (const project of projects) {
-    const url = project.demo ?? project.repository;
-    type(12, 700, url ? link : ink);
-    line(project.title, margin);
-    const titleWidth = measure(project.title);
-    if (url) doc.link(margin, y, titleWidth, 15, url);
-    type();
-    line(`· ${project.technologies.join(', ')}`, margin + titleWidth + 6);
+    entryTitle(project.title, project.demo ?? project.repository);
     y += 16;
     bullets(project.bullets);
     y += 4;
@@ -151,7 +161,10 @@ for (const { label, items } of skills) {
 }
 
 section('Education');
-entry(`${education.university}, ${education.faculty}`, education.startLabel);
+entryTitle(`${education.university}, ${education.faculty}`, education.website);
+y += 12 - detailSize;
+period(education.startLabel);
+y += 17;
 type();
 line(education.degree, margin);
 y += doc.currentLineHeight();

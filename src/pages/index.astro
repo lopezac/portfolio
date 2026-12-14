@@ -1,4 +1,5 @@
 ---
+import TechStack from '../components/TechStack.astro';
 import { contacts, education, experience, personalProjects, profile } from '../data/portfolio';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
@@ -20,10 +21,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
     <section id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
-      <h3>{experience.company}</h3>
-      <p class="subtitle">
-        {experience.title} <span class="period"><time datetime={experience.startDate}>{experience.startLabel}</time> – Present</span>
-      </p>
+      <div class="heading">
+        <h3><a href={experience.website} target="_blank" rel="noopener">{experience.company}</a></h3>
+        <p class="subtitle">{experience.title}</p>
+        <p class="period"><time datetime={experience.startDate}>{experience.startLabel}</time> – Present</p>
+      </div>
+      <TechStack items={experience.technologies} />
       {experience.highlights.map(({ title, description }) => (
         <div class="highlight">
           <h4>{title}</h4>
@@ -39,12 +42,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           {personalProjects.map(({ title, description, technologies, repository, demo }) => (
             <article>
               <div class="heading">
-                <h3>{title}</h3>
-                {repository && <a href={repository} target="_blank" rel="noopener" aria-label={`${title} source code`}>Source code <span aria-hidden="true">↗</span></a>}
+                <h3>{repository ? <a href={repository} target="_blank" rel="noopener">{title}</a> : title}</h3>
                 {demo && <a href={demo} target="_blank" rel="noopener" aria-label={`${title} live demo`}>Live demo <span aria-hidden="true">↗</span></a>}
               </div>
+              <TechStack items={technologies} />
               <p>{description}</p>
-              <p class="technologies">{technologies.join(', ')}</p>
             </article>
           ))}
         </div>
@@ -55,10 +57,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <h2 id="education-title">Education</h2>
       <div>
         <div class="heading">
-          <h3 lang="es">{education.university}</h3>
+          <h3 lang="es">
+            <a href={education.website} target="_blank" rel="noopener">{education.university}, {education.faculty}</a>
+          </h3>
           <p class="period"><time datetime={education.startDate}>{education.startLabel}</time> – Present</p>
         </div>
-        <p>{education.degree} <span lang="es">{education.faculty}</span></p>
+        <p>{education.degree}</p>
       </div>
     </section>
   </main>
