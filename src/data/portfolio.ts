@@ -1,8 +1,11 @@
 export const profile = {
   name: 'Axel Carlos Lopez',
   role: 'Full Stack Developer',
-  summary: 'I’m a full-stack developer based in Buenos Aires, Argentina. I work at SOS Contador and study Computer Engineering at the Universidad de Buenos Aires.',
-  resumeSummary: 'Full-stack developer with 2+ years building accounting software in TypeScript and Node.js on AWS. I build AI tools for accountants and automate support and payroll workflows.',
+  summary: [
+    'I’m a full-stack developer based in Buenos Aires, Argentina.',
+    'At SOS Contador, I build invoicing and payroll tools for accountants and APIs for developers. I’m also studying Computer Engineering at the Universidad de Buenos Aires.',
+  ],
+  resumeSummary: 'Full-stack developer with 2+ years building accounting software in TypeScript and Node.js on AWS. At SOS Contador, I work on invoice printing, mobile payslip signing and AI tools for accountants.',
   email: 'lopezaxelcarlos@gmail.com',
   linkedIn: 'axelcarloslopez',
   github: 'lopezac',
@@ -29,15 +32,19 @@ export const experience = {
     'Rewrote accounting APIs with Hono and set up GitHub Actions to run functional tests against SQL Server before deploying to AWS.',
     'Built a mobile payslip signing flow with Svelte and Node.js. Automated PDF delivery with AWS Lambda, SQS and Step Functions.',
   ],
-  overview: 'I build software that accountants in Argentina use to manage their clients’ books.',
   highlights: [
-    'Built an MCP server with 40+ read-only tools so accountants can ask Claude or ChatGPT about sales and balances.',
-    'Implemented single sign-on (SSO) and OAuth so each query respects the accountant’s permissions for the company they select.',
-    'Refactored the invoice printing engine as I moved it to TypeScript, then integrated it with the legacy accounting system running in production.',
-    'Rewrote accounting APIs with Hono and TypeScript. GitHub Actions runs functional tests against SQL Server before each deployment to AWS.',
-    'Built a SvelteKit portal where developers can try requests against five APIs directly in the browser.',
-    'Automated the first step of support investigations. Claude Code traces Jira and Freshdesk tickets through the codebase and drafts a report for me to review.',
-    'Built a mobile signing flow with Svelte and Node.js so employees can download signed payslips even if the payroll notification fails.',
+    {
+      title: 'Signing payslips on a phone',
+      description: 'Drawing a signature with a mouse is awkward. I added a QR code so employees can sign on their phone and see the signature appear on their computer.',
+    },
+    {
+      title: 'Page breaks on long invoices',
+      description: 'When I moved our printing engine to TypeScript, I made it measure each row so even a long item description fits above the footer.',
+    },
+    {
+      title: 'Sales data in Claude and ChatGPT',
+      description: '“What did we sell last month?” I built an MCP server so accountants can ask in plain language. Each query uses their permissions for the company they select at sign-in.',
+    },
   ],
 };
 

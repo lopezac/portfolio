@@ -10,10 +10,12 @@ const projects = personalProjects
   .toSorted((a, b) => (b.resumePriority ?? 0) - (a.resumePriority ?? 0))
   .slice(0, 3);
 
-const ink = '#27221e';
-const accent = '#823825';
-const muted = '#68625d';
-const rule = '#d9d5ce';
+const sectionColor = '#294e74';
+const ink = '#182333';
+const body = '#384553';
+const muted = '#616e7e';
+const link = '#32669a';
+const rule = '#dae4ee';
 const margin = 42;
 const doc = new PDFDocument({
   size: 'A4',
@@ -45,7 +47,7 @@ doc.on('pageAdded', () => {
   throw new Error('Resume exceeds one A4 page. Shorten the copy before rebuilding.');
 });
 
-function type(size = bodySize, weight = 400, color = ink) {
+function type(size = bodySize, weight = 400, color = body) {
   // Instrument Sans has narrow spaces. Extra tracking preserves word boundaries in text extractors.
   characterSpacing = size * 0.015;
   doc.font(String(weight)).fontSize(size).fillColor(color);
@@ -63,13 +65,13 @@ function line(text, x, limit = right) {
 }
 
 function header() {
-  type(28, 700);
+  type(28, 700, ink);
   line(profile.name, margin);
   y += 35;
   type(14, 400, muted);
   line(profile.role, margin);
   y += 26;
-  type(10, 400, accent);
+  type(10, 400, link);
   let x = margin;
   for (const { text, href } of Object.values(contacts)) {
     line(text, x);
@@ -81,7 +83,7 @@ function header() {
 
 function section(title) {
   y += sectionGap;
-  type(14, 700, accent);
+  type(14, 700, sectionColor);
   line(title, margin);
   doc.moveTo(margin + measure(title) + 10, y + 10)
     .lineTo(right, y + 10).lineWidth(0.65).stroke(rule);
@@ -90,7 +92,7 @@ function section(title) {
 
 function entry(title, startLabel) {
   const period = `· ${startLabel} – Present`;
-  type(12, 700);
+  type(12, 700, ink);
   line(title, margin);
   const dateX = margin + measure(title) + 7;
   type(bodySize, 400, muted);
@@ -107,7 +109,7 @@ function paragraph(text, indent = 0) {
 function bullets(items) {
   for (const text of items) {
     y += projects.length ? 4 : 9;
-    type(bodySize, 400, accent);
+    type(bodySize, 400, ink);
     line('•', margin + 1);
     paragraph(text, 13);
   }
@@ -124,10 +126,10 @@ bullets(experience.bullets);
 if (projects.length) {
   section('Projects');
   for (const project of projects) {
-    type(12, 700);
+    const url = project.demo ?? project.repository;
+    type(12, 700, url ? link : ink);
     line(project.title, margin);
     const titleWidth = measure(project.title);
-    const url = project.demo ?? project.repository;
     if (url) doc.link(margin, y, titleWidth, 15, url);
     type();
     line(`· ${project.technologies.join(', ')}`, margin + titleWidth + 6);
@@ -138,17 +140,19 @@ if (projects.length) {
 }
 
 section('Technical Skills');
+type(bodySize, 700, ink);
+const skillsX = margin + Math.max(...skills.map(({ label }) => measure(label))) + 12;
 for (const { label, items } of skills) {
-  type(bodySize, 700);
-  line(label, margin);
-  const x = margin + measure(label) + 9;
+  type(bodySize, 700, ink);
+  line(label, margin, skillsX);
   type();
-  line(items.join(', '), x);
+  line(items.join(', '), skillsX);
   y += projects.length ? 16 : 19;
 }
 
 section('Education');
 entry(`${education.university}, ${education.faculty}`, education.startLabel);
+type();
 line(education.degree, margin);
 y += doc.currentLineHeight();
 

@@ -3,32 +3,33 @@ import { contacts, education, experience, personalProjects, profile } from '../d
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
-<SiteLayout title={`${profile.name} | ${profile.role}`} description={profile.summary}>
+<SiteLayout title={`${profile.name} | ${profile.role}`} description={profile.summary.join(' ')}>
   <main class="shell">
     <header id="about">
       <h1>{profile.name}</h1>
-      <p>{profile.summary}</p>
+      {profile.summary.map(paragraph => <p>{paragraph}</p>)}
       <nav aria-label="Contact and resume">
-        <a href={contacts.email.href}>{contacts.email.label}</a>
-        <a href={contacts.github.href}>{contacts.github.label}</a>
-        <a href={contacts.linkedin.href}>{contacts.linkedin.label}</a>
-        <a href="/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a href={contacts.email.href} target="_blank" rel="noopener">{contacts.email.text}</a>
+        <span>
+          <a href={contacts.github.href} target="_blank" rel="noopener">{contacts.github.label}</a>
+          <a href={contacts.linkedin.href} target="_blank" rel="noopener">{contacts.linkedin.label}</a>
+          <a href="/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        </span>
       </nav>
     </header>
 
     <section id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
-      <div>
-        <div class="heading">
-          <h3>{experience.company}</h3>
-          <p class="period"><time datetime={experience.startDate}>{experience.startLabel}</time> – Present</p>
+      <h3>{experience.company}</h3>
+      <p class="subtitle">
+        {experience.title} <span class="period"><time datetime={experience.startDate}>{experience.startLabel}</time> – Present</span>
+      </p>
+      {experience.highlights.map(({ title, description }) => (
+        <div class="highlight">
+          <h4>{title}</h4>
+          <p>{description}</p>
         </div>
-        <p class="subtitle">{experience.title}</p>
-        <p>{experience.overview}</p>
-        <ul>
-          {experience.highlights.map(highlight => <li>{highlight}</li>)}
-        </ul>
-      </div>
+      ))}
     </section>
 
     {personalProjects.length > 0 && (
@@ -39,8 +40,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <article>
               <div class="heading">
                 <h3>{title}</h3>
-                {repository && <a href={repository} aria-label={`${title} source code`}>Source code <span aria-hidden="true">↗</span></a>}
-                {demo && <a href={demo} aria-label={`${title} live demo`}>Live demo <span aria-hidden="true">↗</span></a>}
+                {repository && <a href={repository} target="_blank" rel="noopener" aria-label={`${title} source code`}>Source code <span aria-hidden="true">↗</span></a>}
+                {demo && <a href={demo} target="_blank" rel="noopener" aria-label={`${title} live demo`}>Live demo <span aria-hidden="true">↗</span></a>}
               </div>
               <p>{description}</p>
               <p class="technologies">{technologies.join(', ')}</p>
