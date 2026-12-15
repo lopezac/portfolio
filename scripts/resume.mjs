@@ -29,7 +29,7 @@ const doc = new PDFDocument({
   },
 });
 
-for (const weight of [400, 700]) {
+for (const weight of [400, 600, 700]) {
   const font = import.meta.resolve(`@fontsource/instrument-sans/files/instrument-sans-latin-${weight}-normal.woff`);
   doc.registerFont(String(weight), fileURLToPath(font));
 }
@@ -110,6 +110,26 @@ function period(startLabel) {
   line(text, right - measure(text));
 }
 
+function techStack(items) {
+  type(detailSize, 600, sectionColor);
+  const paddingX = 6;
+  const paddingY = 3;
+  const height = doc.currentLineHeight() + 2 * paddingY;
+  let x = margin;
+  y += paddingY;
+  for (const item of items) {
+    const tagWidth = measure(item) + 2 * paddingX;
+    if (x + tagWidth > right) {
+      x = margin;
+      y += height + 5;
+    }
+    doc.save().roundedRect(x, y - paddingY, tagWidth, height, 4).fill('#eaf0f9').restore();
+    line(item, x + paddingX, right - paddingX);
+    x += tagWidth + 6;
+  }
+  y += height - paddingY;
+}
+
 function paragraph(text, indent = 0) {
   type();
   doc.text(text, margin + indent, y, { width: width - indent, lineGap, characterSpacing });
@@ -136,7 +156,8 @@ y += 12 - detailSize;
 type(detailSize, 400, muted);
 line(experience.title, roleX);
 period(experience.startLabel);
-y += 17;
+y += 19;
+techStack(experience.technologies);
 bullets(experience.bullets);
 
 if (projects.length) {

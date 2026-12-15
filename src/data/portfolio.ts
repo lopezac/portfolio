@@ -93,15 +93,4 @@ type PersonalProject = {
   resumePriority?: number;
 };
 
-export const personalProjects: PersonalProject[] = [
-  {
-    title: 'LendLoop',
-    repository: `${contacts.github.href}/lendloop`,
-    description: 'Neighbors can request tools for specific dates, and owners can approve loans and record returns. I put the availability check and loan creation in one Convex transaction to prevent double bookings when two approvals arrive at once.',
-    technologies: ['React', 'Next.js', 'TypeScript', 'Convex', 'Clerk', 'Playwright'],
-    bullets: [
-      'Built a tool-lending app with TypeScript, React and Next.js. Handled sign-in with Clerk and enforced role-based access in Convex.',
-      'Used signed webhooks and idempotent n8n workflows to prevent duplicate loan reminders.',
-    ],
-  },
-];
+export const personalProjects: PersonalProject[] = [];

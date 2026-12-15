@@ -19,7 +19,7 @@ export async function checkResume(pdf, projects) {
       profile.name, profile.role, ...Object.values(contacts).map(c => c.text),
       'Professional Summary', profile.resumeSummary,
       'Experience', experience.company, experience.title, `${experience.startLabel} – Present`,
-      ...experience.bullets,
+      ...experience.technologies, ...experience.bullets,
       ...(projects.length ? ['Projects'] : []),
       ...projects.flatMap(p => [p.title, ...p.bullets]),
       'Technical Skills', ...skills.flatMap(s => [s.label, s.items.join(', ')]),
