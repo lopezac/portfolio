@@ -10,6 +10,7 @@ export const profile = {
   linkedIn: 'axelcarloslopez',
   github: 'lopezac',
   domain: 'axellopez.dev',
+  repository: 'https://github.com/lopezac/portfolio',
 };
 
 export const contacts = {

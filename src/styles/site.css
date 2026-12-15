@@ -40,7 +40,6 @@ a:focus-visible {
 .shell {
   width: min(89%, 46rem);
   margin-inline: auto;
-  padding-bottom: 2rem;
 }
 
 header {
@@ -85,6 +84,21 @@ nav a {
 section {
   padding-block: clamp(1.75rem, 4vw, 2rem);
   border-top: 1px solid #d8deeb;
+}
+
+footer {
+  padding-block: 2.75rem 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+footer a {
+  color: inherit;
+}
+
+footer a:hover, footer a:focus-visible {
+  color: var(--link);
 }
 
 h2 {
