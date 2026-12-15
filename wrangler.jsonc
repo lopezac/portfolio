@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "axellopez-dev",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "axellopez.dev",
+      "custom_domain": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { profile } from '../data/portfolio';
+---
+
+<SiteLayout title={`Page not found | ${profile.name}`} description="This page could not be found." notFound>
+  <main class="not-found shell">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <a class="button" href="/" target="_blank" rel="noopener">Back to the portfolio</a>
+  </main>
+</SiteLayout>

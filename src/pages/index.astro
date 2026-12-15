@@ -1,0 +1,69 @@
+---
+import TechStack from '../components/TechStack.astro';
+import { contacts, education, experience, personalProjects, profile } from '../data/portfolio';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title={`${profile.name} | ${profile.role}`} description={profile.summary.join(' ')}>
+  <main class="shell">
+    <header id="about">
+      <h1>{profile.name}</h1>
+      {profile.summary.map(paragraph => <p>{paragraph}</p>)}
+      <nav aria-label="Contact and resume">
+        <a href={contacts.email.href} target="_blank" rel="noopener">{contacts.email.text}</a>
+        <span>
+          <a href={contacts.github.href} target="_blank" rel="noopener">{contacts.github.label}</a>
+          <a href={contacts.linkedin.href} target="_blank" rel="noopener">{contacts.linkedin.label}</a>
+          <a href="/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        </span>
+      </nav>
+    </header>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div class="heading">
+        <h3><a href={experience.website} target="_blank" rel="noopener">{experience.company}</a></h3>
+        <p class="subtitle">{experience.title}</p>
+        <p class="period"><time datetime={experience.startDate}>{experience.startLabel}</time> – Present</p>
+      </div>
+      <TechStack items={experience.technologies} />
+      {experience.highlights.map(({ title, description }) => (
+        <div class="highlight">
+          <h4>{title}</h4>
+          <p>{description}</p>
+        </div>
+      ))}
+    </section>
+
+    {personalProjects.length > 0 && (
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <div>
+          {personalProjects.map(({ title, description, technologies, repository, demo }) => (
+            <article>
+              <div class="heading">
+                <h3>{repository ? <a href={repository} target="_blank" rel="noopener">{title}</a> : title}</h3>
+                {demo && <a href={demo} target="_blank" rel="noopener" aria-label={`${title} live demo`}>Live demo <span aria-hidden="true">↗</span></a>}
+              </div>
+              <TechStack items={technologies} />
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div>
+        <div class="heading">
+          <h3 lang="es">
+            <a href={education.website} target="_blank" rel="noopener">{education.university}, {education.faculty}</a>
+          </h3>
+          <p class="period"><time datetime={education.startDate}>{education.startLabel}</time> – Present</p>
+        </div>
+        <p>{education.degree}</p>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

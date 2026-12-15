@@ -1,53 +1,30 @@
 {
-  "name": "portfolio",
-  "version": "0.1.0",
-  "private": false,
-  "dependencies": {
-    "@craco/craco": "^7.0.0",
-    "@testing-library/jest-dom": "^5.16.5",
-    "@testing-library/react": "^13.3.0",
-    "@testing-library/user-event": "^13.5.0",
-    "clipboard": "^2.0.11",
-    "date-fns": "^2.29.3",
-    "highlight.js": "^11.6.0",
-    "html-react-parser": "^3.0.4",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-scripts": "5.0.1",
-    "react-transition-group": "^4.4.5",
-    "react-icons": "^4.4.0",
-    "react-router-dom": "^6.3.0",
-    "socket.io-client": "^4.5.3",
-    "modern-normalize": "^1.1.0",
-    "styled-components": "^5.3.5",
-    "web-vitals": "^2.1.4"
+  "name": "axellopez-dev",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.19.0",
+  "engines": {
+    "node": "24.x"
   },
   "scripts": {
-    "start": "NODE_ENV=production craco start",
-    "serverStart": "NODE_ENV=development craco start",
-    "build": "CI=false && craco build --force",
-    "test": "craco test",
-    "eject": "react-scripts eject"
+    "dev": "astro dev",
+    "check": "astro check",
+    "resume": "node scripts/resume.mjs",
+    "build": "npm run resume && astro build",
+    "preview": "wrangler dev",
+    "deploy": "npm run check && npm run build && wrangler deploy"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "astro": "^7.5.0"
   },
   "devDependencies": {
-    "prettier": "2.7.1"
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "pdfjs-dist": "^6.5.438",
+    "pdfkit": "^0.21.0",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.173.1"
   }
 }
