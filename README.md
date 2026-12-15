@@ -31,7 +31,9 @@ Run `npm run resume` to regenerate the public PDF. Each generation uses PDF.js t
 
 ## Deployment
 
-In Cloudflare **Workers & Pages**, choose **Create application** and import `lopezac/axellopez-dev` from GitHub. Select the Cloudflare account that owns `axellopez.dev` and use these Workers Builds settings.
+Cloudflare Workers Builds deploys [lopezac/portfolio](https://github.com/lopezac/portfolio) to [axellopez.dev](https://axellopez.dev) on every push to `main`. The existing Worker is named `axellopez-dev` to match `wrangler.jsonc`.
+
+To review the GitHub connection, open **Workers & Pages → axellopez-dev → Settings → Builds** in Cloudflare.
 
 | Setting | Value |
 | --- | --- |
@@ -41,4 +43,4 @@ In Cloudflare **Workers & Pages**, choose **Create application** and import `lop
 | Build command | `npm run check && npm run build` |
 | Deploy command | `npx wrangler deploy` |
 
-Cloudflare deploys updates pushed to `main`. Wrangler serves the build from `dist/` and declares the custom domain. The deploy identity needs permission to attach `axellopez.dev` to the Worker on the first deploy. An authenticated Wrangler session can also deploy with `npm run deploy`.
+Wrangler serves the static files in `dist/` and manages the custom domain. To deploy manually with an authenticated Wrangler session, run `npm run deploy`.
