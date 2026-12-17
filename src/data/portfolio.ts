@@ -1,23 +1,10 @@
-export const profile = {
-  name: 'Axel Carlos Lopez',
-  role: 'Full Stack Developer',
-  summary: [
-    'I’m a full-stack developer based in Buenos Aires, Argentina.',
-    'I build accounting software at SOS Contador and study Computer Engineering at the Universidad de Buenos Aires.',
-  ],
-  resumeSummary: 'Full-stack developer with 2+ years building accounting software in TypeScript and Node.js on AWS. At SOS Contador, I work on invoice printing, mobile payslip signing and AI tools for accountants.',
-  email: 'lopezaxelcarlos@gmail.com',
-  linkedIn: 'axelcarloslopez',
-  github: 'lopezac',
-  domain: 'axellopez.dev',
-  repository: 'https://github.com/lopezac/portfolio',
-};
-
-export const contacts = {
-  email: { label: 'Email', text: profile.email, href: `mailto:${profile.email}` },
-  linkedin: { label: 'LinkedIn', text: `linkedin.com/in/${profile.linkedIn}`, href: `https://www.linkedin.com/in/${profile.linkedIn}` },
-  github: { label: 'GitHub', text: `github.com/${profile.github}`, href: `https://github.com/${profile.github}` },
-  portfolio: { label: 'Portfolio', text: profile.domain, href: `https://${profile.domain}` },
+export const education = {
+  university: 'Universidad de Buenos Aires',
+  faculty: 'Facultad de Ingeniería',
+  website: 'https://fi.uba.ar/grado/carreras/ingenieria-en-informatica',
+  degree: 'Computer Engineering',
+  startDate: '2023',
+  startLabel: '2023',
 };
 
 export const experience = {
@@ -63,6 +50,34 @@ export const experience = {
   ],
 };
 
+const location = 'Buenos Aires, Argentina';
+const role = experience.title;
+const introduction = `a ${role.toLowerCase().replace('full stack', 'full-stack')} based in ${location}`;
+
+export const profile = {
+  shortName: 'Axel Lopez',
+  introduction,
+  name: 'Axel Carlos Lopez',
+  role,
+  summary: [
+    `I’m ${introduction}.`,
+    `I build accounting software at ${experience.company} and study ${education.degree} at the ${education.university}.`,
+  ],
+  resumeSummary: `Full-stack developer with 2+ years in accounting software. At ${experience.company}, I use TypeScript, Node.js and AWS for invoice printing, mobile payslip signing and AI tools for accountants.`,
+  email: 'lopezaxelcarlos@gmail.com',
+  linkedIn: 'axelcarloslopez',
+  github: 'lopezac',
+  domain: 'axellopez.dev',
+  repository: 'https://github.com/lopezac/portfolio',
+};
+
+export const contacts = {
+  email: { label: 'Email', text: profile.email, href: `mailto:${profile.email}` },
+  linkedin: { label: 'LinkedIn', text: `linkedin.com/in/${profile.linkedIn}`, href: `https://www.linkedin.com/in/${profile.linkedIn}` },
+  github: { label: 'GitHub', text: `github.com/${profile.github}`, href: `https://github.com/${profile.github}` },
+  portfolio: { label: 'Portfolio', text: profile.domain, href: `https://${profile.domain}` },
+};
+
 export const skills = [
   { label: 'Programming', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },
   { label: 'Frontend', items: ['React', 'Next.js', 'Svelte', 'SvelteKit', 'HTML', 'CSS', 'Tailwind CSS'] },
@@ -74,15 +89,6 @@ export const skills = [
 ];
 
 export const languages = ['Spanish (Native)', 'English (C1)'];
-
-export const education = {
-  university: 'Universidad de Buenos Aires',
-  faculty: 'Facultad de Ingeniería',
-  website: 'https://fi.uba.ar/grado/carreras/ingenieria-en-informatica',
-  degree: 'Computer Engineering',
-  startDate: '2023',
-  startLabel: '2023',
-};
 
 type PersonalProject = {
   title: string;

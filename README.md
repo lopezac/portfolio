@@ -23,11 +23,18 @@ npm run preview
 
 Edit `src/data/portfolio.ts`. The website uses `profile.summary` for the introduction and `experience.highlights` for short accounts of individual projects, each with a title and description. The one-page PDF uses `profile.resumeSummary` and `experience.bullets` and groups technologies by category in `skills`. Keep the examples free of customer data, internal screenshots and proprietary code.
 
-Add projects to `personalProjects` with a title, description, technologies and resume bullets. The website displays all projects and only shows links when you provide a `repository` or `demo` URL. The PDF lists up to three projects by descending `resumePriority` (default 0), in list order for ties. Run `npm run build` to regenerate the site and PDF together.
+Add projects to `personalProjects` with a title, description, technologies and resume bullets. The website displays all projects and only shows links when you provide a `repository` or `demo` URL. The PDF lists up to three projects by descending `resumePriority` (default 0), in list order for ties. Run `npm run build` to regenerate both PDFs and build the site.
 
-## Resume checks
+## Resume and cover letter
 
-Run `npm run resume` to regenerate the public PDF. Each generation uses PDF.js to extract the finished PDF locally before saving it. It checks the page count, text order, roles, dates, skills, project details, visible profile URLs, link targets, text bounds and spacing. A failed check stops the build. The checks measure readability for automated parsing. They cannot predict how a particular ATS will rank an application or verify that external URLs are online.
+Edit the letter in `documents/cover-letter.ts`. Its introduction, employer, education and contact details come from `src/data/portfolio.ts`. Both documents share the header, fonts and colors in `scripts/pdf.mjs`.
+
+Run `npm run resume` to regenerate both files. The development server also regenerates them on startup and when the source data or generator changes. Commit both PDFs with their sources.
+
+- `public/Axel_Lopez_Resume_CV.pdf` is the public resume. Cloudflare redirects the old `/resume.pdf` URL to it.
+- `documents/Axel_Lopez_Cover_Letter.pdf` is versioned outside `public/`. Only `npm run dev` shows the cover letter link. The production build excludes the letter from `dist/`. Anyone with repository access can still read it.
+
+Each generation uses PDF.js to extract each finished PDF locally before saving it. It checks the page count, text order, roles, dates, skills, project details, visible profile URLs, link targets, text bounds and spacing. A failed check stops the build. The checks measure readability for automated parsing. They cannot predict how a particular ATS will rank an application or verify that external URLs are online.
 
 ## Deployment
 

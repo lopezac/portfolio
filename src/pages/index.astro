@@ -9,12 +9,17 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     <header id="about">
       <h1>{profile.name}</h1>
       {profile.summary.map(paragraph => <p>{paragraph}</p>)}
-      <nav aria-label="Contact and resume">
+      <nav aria-label="Contact and documents">
         <a href={contacts.email.href} target="_blank" rel="noopener">{contacts.email.text}</a>
         <span>
           <a href={contacts.github.href} target="_blank" rel="noopener">{contacts.github.label}</a>
           <a href={contacts.linkedin.href} target="_blank" rel="noopener">{contacts.linkedin.label}</a>
-          <a href="/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          <span>
+            <a href="/Axel_Lopez_Resume_CV.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+            {import.meta.env.DEV && (
+              <a href="/documents/Axel_Lopez_Cover_Letter.pdf" target="_blank" rel="noopener">Cover Letter (PDF)</a>
+            )}
+          </span>
         </span>
       </nav>
     </header>

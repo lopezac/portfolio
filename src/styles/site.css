@@ -1,9 +1,9 @@
 :root {
   --ink: #191c26;
-  --muted: #636b78;
+  --muted: #4b5563;
   --link: #2454be;
   background: #fbfbfc;
-  color: #393e47;
+  color: #20242c;
   font-family: 'Instrument Sans Variable', system-ui, sans-serif;
   font-synthesis: none;
   line-height: 1.55;
@@ -64,7 +64,7 @@ header p + p {
   margin-top: 0.5rem;
 }
 
-nav, nav > span {
+nav, nav span {
   display: flex;
   flex-wrap: wrap;
   gap: 0 clamp(0.8rem, 4vw, 1.6rem);

@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
-import { contacts, education, experience, languages, profile, skills } from '../src/data/portfolio.ts';
+import { contacts, profile } from '../src/data/portfolio.ts';
 
 // Check what an independent parser can read from the final bytes, before replacing the PDF.
-export async function checkResume(pdf, projects) {
+export async function checkPdf(pdf, title, fields, linksToCheck) {
   const task = getDocument({ data: new Uint8Array(pdf) });
   try {
     const document = await task.promise;
-    assert.equal(document.numPages, 1, 'Expected a one-page resume');
+    assert.equal(document.numPages, 1, `Expected one page for ${title}`);
     const page = await document.getPage(1);
     const { width, height } = page.getViewport({ scale: 1 });
     const { items } = await page.getTextContent();
@@ -17,14 +17,7 @@ export async function checkResume(pdf, projects) {
     assert.match(text, /github\.com\/\S+/, 'Missing visible GitHub URL');
     const expected = [
       profile.name, profile.role, ...Object.values(contacts).map(c => c.text),
-      'Professional Summary', profile.resumeSummary,
-      'Experience', experience.company, experience.title, `${experience.startLabel} – Present`,
-      ...experience.technologies, ...experience.bullets,
-      ...(projects.length ? ['Projects'] : []),
-      ...projects.flatMap(p => [p.title, ...p.bullets]),
-      'Technical Skills', ...skills.flatMap(s => [s.label, s.items.join(', ')]),
-      'Education', education.university, education.faculty, `${education.startLabel} – Present`, education.degree,
-      'Languages', ...languages,
+      ...fields,
     ];
     let offset = 0;
     for (const field of expected) {
@@ -36,9 +29,7 @@ export async function checkResume(pdf, projects) {
     const links = (await page.getAnnotations()).filter(a => a.subtype === 'Link');
     const urls = [
       ...Object.values(contacts).map(c => c.href),
-      experience.website,
-      ...projects.map(p => p.demo ?? p.repository).filter(Boolean),
-      education.website,
+      ...linksToCheck,
     ];
     assert(urls.every(url => /^(https:\/\/|mailto:)/.test(url)), 'Expected HTTPS or email links');
     assert.deepEqual(links.map(a => a.url), urls.map(url => new URL(url).href), 'Invalid PDF links');
@@ -56,7 +47,7 @@ export async function checkResume(pdf, projects) {
       }
       previous = { y, right: x + item.width };
     }
-    console.log(`Resume checks passed: 1 page, ${expected.length} fields in order, ${links.length} links, text bounds and spacing.`);
+    console.log(`${title} checks passed: 1 page, ${expected.length} fields in order, ${links.length} links, text bounds and spacing.`);
   } finally {
     await task.destroy();
   }
