@@ -14,12 +14,12 @@ export const experience = {
   startDate: '2024-11',
   startLabel: 'Nov 2024',
   bullets: [
-    'Built a Model Context Protocol (MCP) server in TypeScript on Node.js, giving Claude and ChatGPT access to 40+ read-only accounting tools.',
-    'Implemented single sign-on (SSO) and OAuth 2.1 with PKCE so AI tools respect each accountant’s permissions for the selected company.',
-    'Automated Jira and Freshdesk ticket analysis with Claude Code, Python and Bash.',
     'Migrated the invoice printing engine to TypeScript and integrated it with the legacy accounting system in production.',
     'Rewrote accounting APIs in TypeScript with Hono. Set up GitHub Actions to run functional tests against SQL Server before deploying each API to AWS.',
     'Built a mobile payslip signing flow with Svelte and Node.js. Automated PDF delivery with AWS Lambda, SQS and Step Functions.',
+    'Built a Model Context Protocol (MCP) server in TypeScript on Node.js, giving Claude and ChatGPT access to 40+ read-only accounting tools.',
+    'Built a single sign-on (SSO) service shared by multiple applications. AI tools use OAuth 2.1 with PKCE and respect each accountant’s company-specific permissions.',
+    'Automated Jira and Freshdesk ticket analysis with Claude Code, Python and Bash.',
   ],
   highlights: [
     {
