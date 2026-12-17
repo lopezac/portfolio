@@ -79,7 +79,7 @@ export const contacts = {
 
 export const skills = [
   { label: 'Programming', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },
-  { label: 'Frontend', items: ['React', 'Next.js', 'Svelte', 'SvelteKit', 'HTML', 'CSS', 'Tailwind CSS'] },
+  { label: 'Frontend', items: ['React', 'Next.js', 'Svelte', 'SvelteKit', 'Astro', 'HTML', 'CSS', 'Tailwind CSS'] },
   { label: 'Backend', items: ['Node.js', 'NestJS', 'Express', 'Hono', 'REST APIs', 'OpenAPI'] },
   { label: 'AI & Automation', items: ['MCP', 'AI agents', 'Claude Code', 'n8n', 'Workflow automation'] },
   { label: 'Databases', items: ['PostgreSQL', 'SQL Server', 'DynamoDB', 'Convex'] },

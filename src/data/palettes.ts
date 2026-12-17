@@ -13,5 +13,5 @@ export const palettes = {
   iris: { name: 'Iris', background: '#F8F7FF', ink: '#1D162F', muted: '#625C76', accent: '#734CE1' },
 };
 
-export const currentPalette = palettes.pine;
+export const currentPalette = palettes.blue;
 export const documentColors = { background: '#FFFFFF', ink: '#111111' };
