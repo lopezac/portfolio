@@ -62,7 +62,7 @@ export const profile = {
     `I’m ${introduction}.`,
     `I build accounting software at ${experience.company} and study ${education.degree} at the ${education.university}.`,
   ],
-  resumeSummary: `Full-stack developer with 2+ years in accounting software. At ${experience.company}, I use TypeScript, Node.js and AWS for invoice printing, mobile payslip signing and AI tools for accountants.`,
+  resumeSummary: `Full-stack developer based in ${location}, with 2+ years of experience building accounting software. At ${experience.company}, I use TypeScript, Node.js and AWS for invoice printing, mobile payslip signing and AI tools for accountants.`,
   email: 'lopezaxelcarlos@gmail.com',
   linkedIn: 'axelcarloslopez',
   github: 'lopezac',
