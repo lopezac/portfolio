@@ -1,4 +1,4 @@
-import { education, experience, profile } from '../src/data/portfolio.ts';
+import { education, experience, profile } from '../data/portfolio.ts';
 
 export const coverLetter = {
   greeting: 'Dear Hiring Team,',

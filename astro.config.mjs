@@ -7,6 +7,12 @@ export default defineConfig({
   integrations: [{
     name: 'local-documents',
     hooks: {
+      'astro:config:setup'({ command, injectRoute, updateConfig }) {
+        if (command !== 'dev') return;
+        const pattern = '/Axel_Lopez_Cover_Letter.pdf';
+        injectRoute({ pattern, entrypoint: './src/documents/preview.ts' });
+        updateConfig({ redirects: { [`/documents${pattern}`]: pattern } });
+      },
       'astro:server:setup'({ server, logger }) {
         // Run Node afresh so each edit reloads the shared TypeScript data.
         function generateDocuments() {
@@ -21,7 +27,7 @@ export default defineConfig({
         let timer;
         server.watcher.on('change', path => {
           const file = relative(process.cwd(), path).replaceAll('\\', '/');
-          if (file === 'src/data/portfolio.ts' || file === 'documents/cover-letter.ts' || file.startsWith('scripts/')) {
+          if (file === 'src/data/portfolio.ts' || file === 'src/documents/cover-letter.ts' || file.startsWith('scripts/')) {
             clearTimeout(timer);
             timer = setTimeout(generateDocuments, 150);
           }

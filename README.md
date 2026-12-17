@@ -27,12 +27,12 @@ Add projects to `personalProjects` with a title, description, technologies and r
 
 ## Resume and cover letter
 
-Edit the letter in `documents/cover-letter.ts`. Its introduction, employer, education and contact details come from `src/data/portfolio.ts`. Both documents share the header, fonts and colors in `scripts/pdf.mjs`.
+Edit the letter in `src/documents/cover-letter.ts`. Its introduction, employer, education and contact details come from `src/data/portfolio.ts`. Both documents share the header, fonts and colors in `scripts/pdf.mjs`.
 
 Run `npm run resume` to regenerate both files. The development server also regenerates them on startup and when the source data or generator changes. Commit both PDFs with their sources.
 
 - `public/Axel_Lopez_Resume_CV.pdf` is the public resume. Cloudflare redirects the old `/resume.pdf` URL to it.
-- `documents/Axel_Lopez_Cover_Letter.pdf` is versioned outside `public/`. Only `npm run dev` shows the cover letter link. The production build excludes the letter from `dist/`. Anyone with repository access can still read it.
+- `src/documents/Axel_Lopez_Cover_Letter.pdf` is versioned outside `public/`. Only `npm run dev` shows the cover letter link. The production build excludes the letter from `dist/`. Anyone with repository access can still read it.
 
 Each generation uses PDF.js to extract each finished PDF locally before saving it. It checks the page count, text order, roles, dates, skills, project details, visible profile URLs, link targets, text bounds and spacing. A failed check stops the build. The checks measure readability for automated parsing. They cannot predict how a particular ATS will rank an application or verify that external URLs are online.
 

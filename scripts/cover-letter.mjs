@@ -1,4 +1,4 @@
-import { coverLetter } from '../documents/cover-letter.ts';
+import { coverLetter } from '../src/documents/cover-letter.ts';
 import { contacts, profile } from '../src/data/portfolio.ts';
 import { createDocument, ink, link, margin, rule, sectionColor } from './pdf.mjs';
 
@@ -36,6 +36,6 @@ type(13, 700, ink);
 line(profile.shortName, margin);
 doc.y += doc.currentLineHeight();
 
-await save(new URL('../documents/Axel_Lopez_Cover_Letter.pdf', import.meta.url), [
+await save(new URL('../src/documents/Axel_Lopez_Cover_Letter.pdf', import.meta.url), [
   greeting, ...paragraphs, `${closing}${portfolio.text}.`, signOff, profile.shortName,
 ], [portfolio.href]);
