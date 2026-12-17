@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/instrument-sans/wght.css';
 import '../styles/site.css';
+import { currentPalette } from '../data/palettes';
 
 interface Props {
   title: string;
@@ -9,16 +10,17 @@ interface Props {
 }
 
 const { title, description, notFound = false } = Astro.props;
+const { background, ink, muted, accent } = currentPalette;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" style={{ '--background': background, '--ink': ink, '--muted': muted, '--accent': accent }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fbfbfc" />
+    <meta name="theme-color" content={background} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {notFound ? (
       <meta name="robots" content="noindex" />

@@ -11,6 +11,8 @@ npm ci
 npm run dev
 ```
 
+Open [the local palette preview](http://localhost:4321/palettes) to compare colors on the live portfolio and HTML samples of the CV and cover letter. Click a swatch to copy its hex code. The preview is available only in development. Selecting a palette leaves the files unchanged. To change the site and both PDFs, set `currentPalette` in `src/data/palettes.ts` and match the favicon in `public/favicon.svg`.
+
 Check the project and preview the production build locally with Wrangler.
 
 ```sh
@@ -23,11 +25,11 @@ npm run preview
 
 Edit `src/data/portfolio.ts`. The website uses `profile.summary` for the introduction and `experience.highlights` for short accounts of individual projects, each with a title and description. The one-page PDF uses `profile.resumeSummary` and `experience.bullets` and groups technologies by category in `skills`. Keep the examples free of customer data, internal screenshots and proprietary code.
 
-Add projects to `personalProjects` with a title, description, technologies and resume bullets. The website displays all projects and only shows links when you provide a `repository` or `demo` URL. The PDF lists up to three projects by descending `resumePriority` (default 0), in list order for ties. Run `npm run build` to regenerate both PDFs and build the site.
+Add projects to `personalProjects` with a title, description and resume bullets. Mention technologies in the descriptions and bullets where they explain the work. The website displays all projects and only shows links when you provide a `repository` or `demo` URL. The PDF lists up to three projects by descending `resumePriority` (default 0), in list order for ties. Run `npm run build` to regenerate both PDFs and build the site.
 
 ## Resume and cover letter
 
-Edit the letter in `src/documents/cover-letter.ts`. Its introduction, employer, education and contact details come from `src/data/portfolio.ts`. Both documents share the header, fonts and colors in `scripts/pdf.mjs`.
+Edit the letter in `src/documents/cover-letter.ts`. Its introduction, employer, education and contact details come from `src/data/portfolio.ts`. Both documents share the header and fonts in `scripts/pdf.mjs` and use near-black text on white. Only links and dividers use the selected accent.
 
 Run `npm run resume` to regenerate both files. The development server also regenerates them on startup and when the source data or generator changes. Commit both PDFs with their sources.
 

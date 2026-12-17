@@ -1,5 +1,4 @@
 ---
-import TechStack from '../components/TechStack.astro';
 import { contacts, education, experience, personalProjects, profile } from '../data/portfolio';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
@@ -31,7 +30,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <p class="subtitle">{experience.title}</p>
         <p class="period"><time datetime={experience.startDate}>{experience.startLabel}</time> – Present</p>
       </div>
-      <TechStack items={experience.technologies} />
       {experience.highlights.map(({ title, description }) => (
         <div class="highlight">
           <h4>{title}</h4>
@@ -44,13 +42,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
         <div>
-          {personalProjects.map(({ title, description, technologies, repository, demo }) => (
+          {personalProjects.map(({ title, description, repository, demo }) => (
             <article>
               <div class="heading">
                 <h3>{repository ? <a href={repository} target="_blank" rel="noopener">{title}</a> : title}</h3>
                 {demo && <a href={demo} target="_blank" rel="noopener" aria-label={`${title} live demo`}>Live demo <span aria-hidden="true">↗</span></a>}
               </div>
-              <TechStack items={technologies} />
               <p>{description}</p>
             </article>
           ))}

@@ -1,6 +1,6 @@
 import { coverLetter } from '../src/documents/cover-letter.ts';
 import { contacts, profile } from '../src/data/portfolio.ts';
-import { createDocument, ink, link, margin, rule, sectionColor } from './pdf.mjs';
+import { createDocument, margin, accent } from './pdf.mjs';
 
 const { doc, right, line, measure, paragraph, type, save } = createDocument('Cover Letter');
 const { greeting, paragraphs, closing, signOff } = coverLetter;
@@ -8,9 +8,9 @@ const { portfolio } = contacts;
 const size = 12.75;
 
 doc.y += 18;
-doc.moveTo(margin, doc.y).lineTo(right, doc.y).lineWidth(0.65).stroke(rule);
+doc.moveTo(margin, doc.y).lineTo(right, doc.y).lineWidth(0.4).stroke(accent);
 doc.y += 40;
-type(14, 700, sectionColor);
+type(14, 700);
 line(greeting, margin);
 doc.y += 40;
 
@@ -22,7 +22,7 @@ for (const text of paragraphs) {
 type(size);
 line(closing, margin);
 const x = margin + measure(closing);
-type(size, 500, link);
+type(size, 500, accent);
 line(portfolio.text, x);
 doc.link(x, doc.y, measure(portfolio.text), doc.currentLineHeight(), portfolio.href);
 const end = x + measure(portfolio.text);
@@ -32,7 +32,7 @@ line('.', end);
 doc.y += 60;
 line(signOff, margin);
 doc.y += 24;
-type(13, 700, ink);
+type(13, 700);
 line(profile.shortName, margin);
 doc.y += doc.currentLineHeight();
 

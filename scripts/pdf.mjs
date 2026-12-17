@@ -4,14 +4,10 @@ import { buffer } from 'node:stream/consumers';
 import { fileURLToPath } from 'node:url';
 import PDFDocument from 'pdfkit';
 import { contacts, profile } from '../src/data/portfolio.ts';
+import { currentPalette, documentColors } from '../src/data/palettes.ts';
 import { checkPdf } from './check-pdf.mjs';
 
-export const sectionColor = '#283764';
-export const ink = '#191c26';
-const body = '#20242c';
-export const muted = '#4b5563';
-export const link = '#2454be';
-export const rule = '#d8deeb';
+export const accent = currentPalette.accent;
 export const margin = 42;
 export const bodySize = 11;
 export const detailSize = 10;
@@ -29,7 +25,7 @@ export function createDocument(title) {
     },
   });
 
-  for (const weight of [400, 500, 600, 700]) {
+  for (const weight of [400, 500, 700]) {
     const font = import.meta.resolve(`@fontsource/instrument-sans/files/instrument-sans-latin-${weight}-normal.woff`);
     doc.registerFont(String(weight), fileURLToPath(font));
   }
@@ -42,7 +38,7 @@ export function createDocument(title) {
     throw new Error(`${title} exceeds one A4 page. Shorten the copy before rebuilding.`);
   });
 
-  function type(size = bodySize, weight = 500, color = body) {
+  function type(size = bodySize, weight = 500, color = documentColors.ink) {
     // Instrument Sans has narrow spaces. Extra tracking preserves word boundaries in text extractors.
     characterSpacing = size * 0.015;
     doc.font(String(weight)).fontSize(size).fillColor(color);
@@ -60,20 +56,20 @@ export function createDocument(title) {
   }
 
   function contactLink(text, x, href) {
-    type(detailSize, 400, link);
+    type(detailSize, 400, accent);
     line(text, x);
     const end = x + measure(text);
     const lineY = doc.y + 11.6;
-    doc.save().strokeOpacity(0.45).moveTo(x, lineY).lineTo(end, lineY).lineWidth(0.5).stroke(link).restore();
+    doc.moveTo(x, lineY).lineTo(end, lineY).lineWidth(0.4).stroke(accent);
     doc.link(x, doc.y - 1, end - x, 14, href);
     return end;
   }
 
   function header() {
-    type(28, 700, ink);
+    type(28, 700);
     line(profile.name, margin);
     doc.y += 35;
-    type(14, 400, muted);
+    type(14, 400);
     line(profile.role, margin);
     doc.y += 26;
     let x = margin;

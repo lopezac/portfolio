@@ -1,0 +1,217 @@
+---
+import '@fontsource-variable/instrument-sans/wght.css';
+import { currentPalette, documentColors, palettes } from '../data/palettes';
+import { contacts, education, experience, languages, profile, skills } from '../data/portfolio';
+import { coverLetter } from '../documents/cover-letter';
+
+const views = ['Portfolio', 'CV', 'Cover letter'];
+const roles = { background: 'Background', ink: 'Text', muted: 'Secondary', accent: 'Accent' };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Color palettes · {profile.name}</title>
+  </head>
+  <body style={{ '--paper': documentColors.background, '--print': documentColors.ink }}>
+    <aside>
+      <h1>Color palettes</h1>
+      <p>Preview only. Files stay unchanged.</p>
+      <div class="choices" role="group" aria-label="Color palette">
+        {Object.entries(palettes).map(([key, palette]) => (
+          <button type="button" data-key={key} aria-pressed={palette === currentPalette}>
+            {palette.name}
+            <span class="strip" aria-hidden="true">
+              {[palette.background, palette.ink, palette.muted, palette.accent].map(color => <i style={{ '--swatch': color }}/>)}
+            </span>
+          </button>
+        ))}
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div class="tabs" role="group" aria-label="Preview">
+          {views.map((view, i) => <button type="button" data-view={i} aria-pressed={i === 0}>{view}</button>)}
+        </div>
+        <output aria-live="polite">Click a color to copy its hex code</output>
+      </header>
+      <div class="colors">
+        {Object.entries(roles).map(([key, name]) => (
+          <button type="button" data-role={key}>
+            <span>{name}</span><strong></strong>
+          </button>
+        ))}
+      </div>
+      <iframe src="/" title="Portfolio preview"></iframe>
+      <div class="paper" hidden>
+        <article>
+          <h2>{profile.name}</h2>
+          <div class="job">{profile.role}</div>
+          <div class="contacts">
+            {Object.values(contacts).map(c => <a href={c.href} target="_blank" rel="noopener">{c.text}</a>)}
+          </div>
+          <div id="cv">
+            <h3>Professional Summary</h3>
+            <p>{profile.resumeSummary}</p>
+            <h3>Experience</h3>
+            <div class="entry"><b>{experience.company}</b> {experience.title} <span>{experience.startLabel} – Present</span></div>
+            <ul>{experience.bullets.map(text => <li>{text}</li>)}</ul>
+            <h3>Technical Skills</h3>
+            <dl>{skills.map(({ label, items }) => <><dt>{label}</dt><dd>{items.join(', ')}</dd></>)}</dl>
+            <h3>Education</h3>
+            <div class="entry"><b>{education.university}, {education.faculty}</b><span>{education.startLabel} – Present</span></div>
+            <p>{education.degree}</p>
+            <h3>Languages</h3>
+            <p>{languages.join(' · ')}</p>
+          </div>
+          <div id="letter">
+            <h3>{coverLetter.greeting}</h3>
+            {coverLetter.paragraphs.map(text => <p>{text}</p>)}
+            <p>{coverLetter.closing}<a href={contacts.portfolio.href} target="_blank" rel="noopener">{profile.domain}</a>.</p>
+            {coverLetter.signOff}<br /><b>{profile.shortName}</b>
+          </div>
+        </article>
+      </div>
+    </main>
+    <script>
+      import { palettes, currentPalette, documentColors } from '../data/palettes';
+
+      const frame = document.querySelector('iframe')!;
+      const paper = document.querySelector<HTMLElement>('.paper')!;
+      const message = document.querySelector('output')!;
+      const choices = document.querySelectorAll<HTMLButtonElement>('[data-key]');
+      const tabs = document.querySelectorAll<HTMLButtonElement>('[data-view]');
+      const colors = document.querySelectorAll<HTMLButtonElement>('[data-role]');
+      let palette = currentPalette;
+      let view = 0;
+
+      function preview() {
+        const { background, ink, muted, accent } = palette;
+        const theme = view ? { ...documentColors, accent, muted: undefined } : { background, ink, muted, accent };
+        const root = frame.contentDocument?.documentElement;
+        for (const [key, color] of Object.entries({ background, ink, muted, accent })) {
+          root?.style.setProperty('--' + key, color);
+        }
+        paper.style.setProperty('--accent', accent);
+        for (const button of choices) {
+          button.ariaPressed = String(palettes[button.dataset.key as keyof typeof palettes] === palette);
+        }
+        document.body.classList.toggle('document-view', view !== 0);
+        for (const tab of tabs) tab.ariaPressed = String(Number(tab.dataset.view) === view);
+        for (const button of colors) {
+          const key = button.dataset.role as keyof typeof theme;
+          const color = theme[key];
+          button.hidden = !color;
+          if (!color) continue;
+          button.style.backgroundColor = color;
+          button.querySelector('strong')!.textContent = color;
+        }
+        frame.hidden = view !== 0;
+        paper.hidden = view === 0;
+        document.getElementById('cv')!.hidden = view !== 1;
+        document.getElementById('letter')!.hidden = view !== 2;
+        message.value = view ? 'Document sample on white' : 'Click a color to copy its hex code';
+      }
+
+      for (const button of choices) button.onclick = () => {
+        history.replaceState(null, '', '#' + button.dataset.key);
+        loadPalette();
+      };
+      for (const tab of tabs) tab.onclick = () => {
+        view = Number(tab.dataset.view);
+        paper.scrollTop = 0;
+        preview();
+      };
+      for (const button of colors) button.onclick = async () => {
+        const hex = button.querySelector('strong')!.textContent!;
+        try {
+          await navigator.clipboard.writeText(hex);
+          message.value = 'Copied ' + hex;
+        } catch {
+          message.value = hex;
+        }
+      };
+      function loadPalette() {
+        const key = location.hash.slice(1);
+        palette = Object.hasOwn(palettes, key) ? palettes[key as keyof typeof palettes] : currentPalette;
+        preview();
+        document.querySelector('.choices [aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+      window.addEventListener('hashchange', loadPalette);
+      frame.addEventListener('load', preview);
+      loadPalette();
+    </script>
+  </body>
+</html>
+
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 'Instrument Sans Variable', sans-serif; color: #18181b; background: #ededef; display: grid; grid-template-columns: 18rem 1fr; height: 100dvh; }
+  button { border: none; background: none; font: inherit; cursor: pointer; color: inherit; text-align: left; }
+  button:hover { box-shadow: inset 0 0 0 1px #18181b; }
+  aside { background: white; padding: 1.25rem; overflow: auto; }
+  h1 { margin: 0; font-size: 1.625rem; letter-spacing: -.04em; }
+  aside p, output { color: #606068; font-size: .875rem; }
+  aside p { margin: .35rem 0 .75rem; }
+  .choices { display: grid; gap: .2rem; }
+  .choices button { padding: .3rem .75rem; font-weight: 600; border-radius: .5rem; font-size: .9rem; }
+  .choices button[aria-pressed=true] { box-shadow: inset 0 0 0 2px; }
+  .choices button[aria-pressed=true]::before { content: '✓'; float: right; }
+  .strip { margin-top: .2rem; display: flex; border-radius: .25rem; overflow: hidden; outline: 1px solid #0001; }
+  i { flex: 1; height: clamp(.85rem, 8dvh - 2.8rem, 1.75rem); background: var(--swatch); }
+  .document-view i:first-child { background: var(--paper); }
+  .document-view i:nth-child(2) { background: var(--print); }
+  .document-view i:nth-child(3) { display: none; }
+  main { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; min-height: 0; padding: 1.5rem clamp(1rem, 3vw, 4rem); }
+  header, .tabs, .colors { display: flex; align-items: center; }
+  header { justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  .tabs { padding: .25rem; border-radius: .6rem; background: white; }
+  .tabs button { padding: .45rem .95rem; font-size: .9rem; font-weight: 550; border-radius: .4rem; }
+  .tabs button[aria-pressed=true] { color: white; background: #18181b; }
+  .colors { overflow: hidden; border-radius: .65rem; }
+  .colors button { flex: 1; color: white; padding: .85rem 1rem; }
+  .colors button:first-child { color: #18181b; }
+  .colors strong { display: block; font: 500 1rem/1.5 ui-monospace, monospace; }
+  .colors span { font-size: .8rem; }
+  .colors button:focus-visible { outline-offset: -4px; }
+  iframe, .paper { flex: 1; min-height: 0; width: 100%; border: 0; border-radius: .65rem; }
+  .paper { overflow: auto; background: var(--paper); color: var(--print); }
+  article { max-width: 54rem; padding: clamp(1.25rem, 5vw, 4rem); margin: auto; }
+  h2 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.55rem); line-height: 1.15; }
+  .job { font-size: 1.25rem; }
+  .contacts, .entry { display: flex; gap: .35rem 1rem; flex-wrap: wrap; margin-top: .6rem; font-size: .925rem; align-items: baseline; }
+  .paper a { color: var(--accent); text-underline-offset: .18em; }
+  #letter a { text-decoration: none; }
+  h3 { display: flex; align-items: center; gap: 1rem; font-size: 1.3rem; margin: 1.75rem 0 .45rem; }
+  #cv h3::after { content: ''; flex: 1; border-top: 1px solid var(--accent); }
+  article p, li { margin: 0; font-weight: 500; }
+  .entry b { font-size: 1.1rem; }
+  .entry span { margin-left: auto; }
+  ul { padding-left: 1.25rem; }
+  li { margin-top: .75rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; }
+  dt { font-weight: 700; }
+  dd { margin: 0; font-weight: 500; }
+  @media (max-width: 40rem) {
+    dl { grid-template-columns: 1fr; gap: .2rem; }
+    dd { margin-bottom: .55rem; }
+  }
+  #letter { border-top: 1px solid var(--accent); margin-top: 1.5rem; font-size: 1.125rem; line-height: 1.7; }
+  #letter p { margin: 1.5rem 0; }
+  @media (max-width: 58rem) {
+    body { display: flex; flex-direction: column; }
+    aside { padding: .75rem; flex-shrink: 0; }
+    aside p { display: none; }
+    h1 { font-size: 1.25rem; }
+    .choices { display: flex; overflow-x: auto; padding-top: .4rem; }
+    .choices button { flex: 0 0 10.25rem; padding: .5rem; font-size: .85rem; }
+    i { height: 1.2rem; }
+    main { padding: .75rem; gap: .75rem; flex: 1; }
+    .colors button { padding: .5rem; }
+    .colors strong, .colors span { font-size: .72rem; }
+    .tabs button { padding: .35rem .65rem; }
+    output { font-size: .78rem; }
+  }
+</style>

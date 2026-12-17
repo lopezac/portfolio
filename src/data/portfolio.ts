@@ -10,22 +10,21 @@ export const education = {
 export const experience = {
   company: 'SOS Contador',
   website: 'https://sos-contador.com',
-  technologies: ['AWS', 'TypeScript', 'Node.js', 'Svelte', 'PostgreSQL', 'SQL Server'],
   title: 'Full Stack Developer',
   startDate: '2024-11',
   startLabel: 'Nov 2024',
   bullets: [
-    'Built a Model Context Protocol (MCP) server with 40+ read-only tools for Claude and ChatGPT.',
+    'Built a Model Context Protocol (MCP) server in TypeScript on Node.js, giving Claude and ChatGPT access to 40+ read-only accounting tools.',
     'Implemented single sign-on (SSO) and OAuth 2.1 with PKCE so AI tools respect each accountant’s permissions for the selected company.',
     'Automated Jira and Freshdesk ticket analysis with Claude Code, Python and Bash.',
     'Migrated the invoice printing engine to TypeScript and integrated it with the legacy accounting system in production.',
-    'Rewrote accounting APIs with Hono and set up GitHub Actions to run functional tests against SQL Server before deploying to AWS.',
+    'Rewrote accounting APIs in TypeScript with Hono. Set up GitHub Actions to run functional tests against SQL Server before deploying each API to AWS.',
     'Built a mobile payslip signing flow with Svelte and Node.js. Automated PDF delivery with AWS Lambda, SQS and Step Functions.',
   ],
   highlights: [
     {
       title: 'Developer portal & AI integrations',
-      description: 'I built the developer portal, single sign-on service and an MCP server with 40+ read-only tools for Claude and ChatGPT. Accountants sign in via OAuth 2.1 with PKCE and choose a company. Each query uses their permissions for that company.',
+      description: 'I built the developer portal and single sign-on service. I also wrote a Node.js MCP server in TypeScript that lets accountants query their data through 40+ read-only tools in Claude and ChatGPT. Accountants sign in via OAuth 2.1 with PKCE and choose a company. Each query respects their permissions for that company.',
     },
     {
       title: 'Accounting APIs & testing',
@@ -33,7 +32,7 @@ export const experience = {
     },
     {
       title: 'AWS infrastructure & deployments',
-      description: 'I managed our development and production servers with Terraform and set up GitHub Actions to deploy each API independently. If a new version fails its health check, the deployment script restores the previous version automatically.',
+      description: 'I used Terraform to manage our development and production servers on AWS. I set up GitHub Actions to deploy each API independently. If a new version fails its health check, the deployment script restores the previous version automatically.',
     },
     {
       title: 'Document processing & payments',
@@ -41,7 +40,7 @@ export const experience = {
     },
     {
       title: 'Ofinube document inbox',
-      description: 'Employees can open a payslip on their computer and sign it on their phone. I redesigned the inbox in Svelte and built the Node.js service that updates the signed PDF and notifies the payroll system without resending the whole batch.',
+      description: 'Employees can open a payslip on their computer and sign it on their phone. I redesigned the inbox in Svelte and built the Node.js service behind it. The service uses PostgreSQL to track documents and notifies the payroll system when a payslip is signed, without resending the whole batch.',
     },
     {
       title: 'Support ticket automation',
@@ -93,7 +92,6 @@ export const languages = ['Spanish (Native)', 'English (C1)'];
 type PersonalProject = {
   title: string;
   description: string;
-  technologies: string[];
   repository?: string;
   demo?: string;
   bullets: string[];
