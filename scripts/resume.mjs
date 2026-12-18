@@ -8,7 +8,7 @@ const projects = personalProjects
 
 const { doc, right, type, measure, line, paragraph, save } = createDocument(profile.role);
 const lineGap = projects.length ? 1.2 : 2.3;
-const sectionGap = projects.length ? 10 : 16;
+const sectionGap = projects.length ? 10 : 20;
 
 function section(title) {
   doc.y += sectionGap;
@@ -69,8 +69,9 @@ const skillsX = margin + Math.max(...skills.map(({ label }) => measure(label))) 
 for (const { label, items } of skills) {
   type(bodySize, 700);
   line(label, margin, skillsX);
-  paragraph(items.join(', '), { indent: skillsX - margin, lineGap: 0 });
-  doc.y += (projects.length ? 16 : 19) - doc.currentLineHeight();
+  type();
+  line(items.join(', '), skillsX);
+  doc.y += projects.length ? 16 : 19;
 }
 
 section('Education');

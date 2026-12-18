@@ -83,7 +83,7 @@ export const skills = [
   { label: 'Backend', items: ['Node.js', 'NestJS', 'Express', 'Hono', 'REST APIs', 'OpenAPI'] },
   { label: 'AI & Automation', items: ['MCP', 'AI agents', 'Claude Code', 'n8n', 'Workflow automation'] },
   { label: 'Databases', items: ['PostgreSQL', 'SQL Server', 'SQLite', 'DuckDB', 'DynamoDB'] },
-  { label: 'Cloud', items: ['AWS (Lambda, EC2, ECS, Fargate, RDS, S3, SQS, API Gateway, CloudWatch)', 'Cloudflare Workers'] },
+  { label: 'Cloud', items: ['AWS (Lambda, EC2, ECS, RDS, S3, SQS, CloudWatch)', 'Cloudflare Workers'] },
   { label: 'Testing & DevOps', items: ['Vitest', 'Playwright', 'Docker', 'Terraform', 'Git', 'GitHub Actions', 'CI/CD'] },
 ];
 
@@ -102,9 +102,9 @@ export const personalProjects: PersonalProject[] = [
   {
     title: 'FindChamba',
     repository: 'https://github.com/lopezac/findchamba',
-    description: 'I built a job search app with Next.js and React so I could browse openings offline. It combines job listings from seven hiring platforms with company boards on HiringRoom. DuckDB reads the downloads, and SQLite keeps a searchable catalog on my computer. I can filter by role, skills and location, then apply on the employer’s site.',
+    description: 'I built FindChamba with Next.js and React to search nearly 700,000 job listings offline. It imports daily snapshots from ats-scrapers and scrapes HiringRoom boards directly. DuckDB reads the snapshots in batches, so I can search the SQLite catalog while new listings arrive.',
     bullets: [
-      'Built a local job search app with Next.js and React that imports listings with DuckDB and stores them in SQLite for offline browsing.',
+      'Built a Next.js and React app that combines ats-scrapers snapshots and HiringRoom listings into an offline catalog of nearly 700,000 jobs.',
     ],
   },
   {
