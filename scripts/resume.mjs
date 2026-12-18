@@ -2,12 +2,13 @@ import { education, experience, languages, personalProjects, profile, skills } f
 import { bodySize, createDocument, detailSize, margin, accent } from './pdf.mjs';
 
 const projects = personalProjects
+  .filter(project => project.resumePriority !== undefined)
   .toSorted((a, b) => (b.resumePriority ?? 0) - (a.resumePriority ?? 0))
   .slice(0, 3);
 
 const { doc, right, type, measure, line, paragraph, save } = createDocument(profile.role);
 const lineGap = projects.length ? 1.2 : 2.3;
-const sectionGap = projects.length ? 10 : 20;
+const sectionGap = projects.length ? 10 : 16;
 
 function section(title) {
   doc.y += sectionGap;
@@ -68,9 +69,8 @@ const skillsX = margin + Math.max(...skills.map(({ label }) => measure(label))) 
 for (const { label, items } of skills) {
   type(bodySize, 700);
   line(label, margin, skillsX);
-  type();
-  line(items.join(', '), skillsX);
-  doc.y += projects.length ? 16 : 19;
+  paragraph(items.join(', '), { indent: skillsX - margin, lineGap: 0 });
+  doc.y += (projects.length ? 16 : 19) - doc.currentLineHeight();
 }
 
 section('Education');

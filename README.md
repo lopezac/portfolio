@@ -25,7 +25,7 @@ npm run preview
 
 Edit `src/data/portfolio.ts`. The website uses `profile.summary` for the introduction and `experience.highlights` for short accounts of individual projects, each with a title and description. The one-page PDF uses `profile.resumeSummary` and `experience.bullets` and groups technologies by category in `skills`. Keep the examples free of customer data, internal screenshots and proprietary code.
 
-Add projects to `personalProjects` with a title, description and resume bullets. Mention technologies in the descriptions and bullets where they explain the work. The website displays all projects and only shows links when you provide a `repository` or `demo` URL. The PDF lists up to three projects by descending `resumePriority` (default 0), in list order for ties. Run `npm run build` to regenerate both PDFs and build the site.
+Add projects to `personalProjects` with a title, description and resume bullets. Mention technologies in the descriptions and bullets where they explain the work. The website displays all projects and only shows links when you provide a `repository` or `demo` URL. Leave `resumePriority` unset for website-only projects. The PDF lists up to three projects with an explicit priority, highest first, in list order for ties. Run `npm run build` to regenerate both PDFs and build the site.
 
 ## Resume and cover letter
 

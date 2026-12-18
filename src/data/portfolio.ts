@@ -82,8 +82,8 @@ export const skills = [
   { label: 'Frontend', items: ['React', 'Next.js', 'Svelte', 'SvelteKit', 'Astro', 'HTML', 'CSS', 'Tailwind CSS'] },
   { label: 'Backend', items: ['Node.js', 'NestJS', 'Express', 'Hono', 'REST APIs', 'OpenAPI'] },
   { label: 'AI & Automation', items: ['MCP', 'AI agents', 'Claude Code', 'n8n', 'Workflow automation'] },
-  { label: 'Databases', items: ['PostgreSQL', 'SQL Server', 'DynamoDB', 'Convex'] },
-  { label: 'AWS', items: ['Lambda', 'EC2', 'ECS', 'Fargate', 'RDS', 'S3', 'SQS', 'API Gateway', 'CloudWatch'] },
+  { label: 'Databases', items: ['PostgreSQL', 'SQL Server', 'SQLite', 'DuckDB', 'DynamoDB'] },
+  { label: 'Cloud', items: ['AWS (Lambda, EC2, ECS, Fargate, RDS, S3, SQS, API Gateway, CloudWatch)', 'Cloudflare Workers'] },
   { label: 'Testing & DevOps', items: ['Vitest', 'Playwright', 'Docker', 'Terraform', 'Git', 'GitHub Actions', 'CI/CD'] },
 ];
 
@@ -98,4 +98,21 @@ type PersonalProject = {
   resumePriority?: number;
 };
 
-export const personalProjects: PersonalProject[] = [];
+export const personalProjects: PersonalProject[] = [
+  {
+    title: 'FindChamba',
+    repository: 'https://github.com/lopezac/findchamba',
+    description: 'I built a job search app with Next.js and React so I could browse openings offline. It combines job listings from seven hiring platforms with company boards on HiringRoom. DuckDB reads the downloads, and SQLite keeps a searchable catalog on my computer. I can filter by role, skills and location, then apply on the employer’s site.',
+    bullets: [
+      'Built a local job search app with Next.js and React that imports listings with DuckDB and stores them in SQLite for offline browsing.',
+    ],
+  },
+  {
+    title: 'Personal portfolio',
+    repository: profile.repository,
+    description: 'I built this site with Astro and TypeScript and deployed it on Cloudflare Workers. The site and my résumé share the same data, so I can update both in one place. Each build generates the PDF with PDFKit and checks its text, links and layout with PDF.js.',
+    bullets: [
+      'Built an Astro portfolio on Cloudflare Workers and generated a one-page résumé from the same TypeScript data, with automated PDF checks.',
+    ],
+  },
+];
